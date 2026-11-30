@@ -1,0 +1,30 @@
+name: Fetch daily prices
+on:
+  schedule:
+    # after the US close; Tiingo free = 50 requests/hour, so two batches an hour apart (UTC times)
+    - cron: '45 22 * * 1-5'   # batch 0
+    - cron: '50 23 * * 1-5'   # batch 1
+  workflow_dispatch:
+    inputs:
+      batch: {description: 'Batch number (0 or 1)', default: '0'}
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Pick batch
+        id: b
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "n=${{ github.event.inputs.batch }}" >> $GITHUB_OUTPUT;
+          elif [ "${{ github.event.schedule }}" = "45 22 * * 1-5" ]; then echo "n=0" >> $GITHUB_OUTPUT; else echo "n=1" >> $GITHUB_OUTPUT; fi
+      - name: Fetch
+        env: {TIINGO_TOKEN: '${{ secrets.TIINGO_TOKEN }}'}
+        run: python scripts/fetch.py ${{ steps.b.outputs.n }}
+      - name: Commit
+        run: |
+          git config user.name "market-data-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data && (git diff --cached --quiet || (git commit -m "prices $(date -u +%F) batch ${{ steps.b.outputs.n }}" && git push))

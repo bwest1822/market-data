@@ -1,0 +1,2 @@
+# market-data
+Private store of daily OHLCV for the Market Desk dashboard. A GitHub Action fetches adjusted daily bars from Tiingo's free API after each US close (two batches an hour apart to stay under the free 50 requests/hour) and commits them to `data/<TICKER>.csv`. Edit `tickers.txt` to change the universe (free plan: up to 500 different symbols a month). Needs the repository secret `TIINGO_TOKEN`.
