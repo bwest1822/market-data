@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '35 13 * * 1-5'   # ~7:35 AM Central in winter (GitHub cron can run late; the morning brief also starts this on demand)
+    # Intraday snapshots ahead of the level alerts (9, 10, 11 AM and 2 PM Central).
+    # UTC hours cover both CST and CDT: winter = 8:45, 9:45, 10:45 AM and 1:45 PM CT (plus 7:45 and 12:45).
+    - cron: '45 13,14,15,16,18,19 * * 1-5'
 permissions:
   contents: write
 jobs:
