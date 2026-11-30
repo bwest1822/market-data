@@ -1,0 +1,21 @@
+name: Pre-market snapshot
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '35 13 * * 1-5'   # ~7:35 AM Central in winter (GitHub cron can run late; the morning brief also starts this on demand)
+permissions:
+  contents: write
+jobs:
+  snap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Snapshot
+        env: {TIINGO_TOKEN: '${{ secrets.TIINGO_TOKEN }}'}
+        run: python scripts/premarket.py
+      - name: Commit
+        run: |
+          git config user.name "market-data-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/premarket.json && (git diff --cached --quiet || (git commit -m "pre-market snapshot $(date -u +%FT%H:%MZ)" && git pull --rebase -q && git push))
