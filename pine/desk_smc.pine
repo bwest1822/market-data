@@ -11,23 +11,29 @@ gS = "Structure"
 swingLen  = input.int(5, "Swing length (bars each side)", minval = 2, maxval = 20, group = gS)
 intLen    = input.int(2, "Internal swing length", minval = 1, maxval = 5, group = gS)
 showStruct = input.bool(true, "BOS / CHoCH", group = gS)
+keepStruct = input.int(4, "Structure breaks kept on chart", minval = 1, maxval = 30, group = gS)
 showPD    = input.bool(true, "Premium / discount", group = gS)
 gL = "Liquidity"
 showLiq   = input.bool(true, "Buy-side / sell-side liquidity", group = gL)
 eqTol     = input.float(0.10, "Equal highs/lows tolerance (x ATR)", step = 0.05, group = gL)
-maxLiq    = input.int(5, "Pools shown per side", minval = 1, maxval = 10, group = gL)
+maxLiq    = input.int(4, "Pools shown per side", minval = 1, maxval = 10, group = gL)
+keepSweep = input.int(3, "Sweep marks kept on chart", minval = 0, maxval = 20, group = gL)
 gZ = "Zones"
 showFVG   = input.bool(true, "Fair value gaps", group = gZ)
 fvgMin    = input.float(0.25, "Minimum FVG size (x ATR)", step = 0.05, group = gZ)
-maxFVG    = input.int(5, "FVGs shown per side", minval = 1, maxval = 15, group = gZ)
+maxFVG    = input.int(3, "FVGs shown per side", minval = 1, maxval = 15, group = gZ)
+zoneDist  = input.float(8.0, "Hide zones farther than (% from price)", step = 0.5, group = gZ)
+zoneText  = input.bool(false, "Write names inside zones", group = gZ)
 showOB    = input.bool(true, "Order blocks", group = gZ)
-maxOB     = input.int(3, "Order blocks shown per side", minval = 1, maxval = 10, group = gZ)
+maxOB     = input.int(2, "Order blocks shown per side", minval = 1, maxval = 10, group = gZ)
 gV = "Volume"
 showVP    = input.bool(true, "Volume nodes (POC / value area / HVN)", group = gV)
 vpBars    = input.int(120, "Volume profile bars", minval = 20, maxval = 500, group = gV)
 vpRows    = input.int(40, "Volume profile rows", minval = 10, maxval = 80, group = gV)
 gT = "Display"
 showTbl   = input.bool(true, "Notes table", group = gT)
+showStats = input.bool(false, "Show tested odds in the table", group = gT)
+rightX    = input.int(48, "Volume labels: bars right of price", minval = 5, maxval = 120, group = gT)
 tblPos    = input.string("Bottom right", "Table position", options = ["Top right", "Bottom right", "Top left", "Bottom left"], group = gT)
 txtOpt    = input.string("Normal", "Text size", options = ["Small", "Normal", "Large"], group = gT)
 
@@ -58,12 +64,20 @@ type Zone
     float bot
     int   born
     box   bx
+    color col
     bool  touched = false
 
 var array<Pool> bsl = array.new<Pool>()
 var array<Pool> ssl = array.new<Pool>()
 var array<Zone> fvgs = array.new<Zone>()
 var array<Zone> obs  = array.new<Zone>()
+var array<line>  structLines = array.new<line>()
+var array<label> structLabels = array.new<label>()
+var array<label> sweepLabels = array.new<label>()
+
+keepLast(array<label> arr, int n) =>
+    while arr.size() > n
+        label.delete(arr.shift())
 
 // ---------- swings ----------
 ph = ta.pivothigh(high, swingLen, swingLen)
@@ -102,8 +116,8 @@ newPool(float p, int i, bool isHigh) =>
     Pool pool = Pool.new(p, i, na, na, false)
     if showLiq
         pool.ln := line.new(i, p, bar_index, p, color = color.new(isHigh ? cBSL : cSSL, 20), style = line.style_dotted, width = 1)
-        pool.lb := label.new(bar_index + 3, p, isHigh ? "Buy-side liq." : "Sell-side liq.", style = label.style_label_left,
-             color = color.new(isHigh ? cBSL : cSSL, 10), textcolor = color.white, size = txt)
+        pool.lb := label.new(i, p, isHigh ? "BSL" : "SSL", style = isHigh ? label.style_label_down : label.style_label_up,
+             color = color.new(isHigh ? cBSL : cSSL, 10), textcolor = color.white, size = size.small)
     pool
 
 killPool(Pool p) =>
@@ -119,8 +133,8 @@ if not na(ph)
         if math.abs(p.px - ph) <= eqTol * atr
             np.eq := true
             p.eq := true
-            label.set_text(np.lb, "EQH buy-side liq.")
-            label.set_text(p.lb, "EQH buy-side liq.")
+            label.set_text(np.lb, "EQH")
+            label.set_text(p.lb, "EQH")
     bsl.push(np)
     if bsl.size() > maxLiq
         killPool(bsl.shift())
@@ -134,8 +148,8 @@ if not na(pl)
         if math.abs(p.px - pl) <= eqTol * atr
             np.eq := true
             p.eq := true
-            label.set_text(np.lb, "EQL sell-side liq.")
-            label.set_text(p.lb, "EQL sell-side liq.")
+            label.set_text(np.lb, "EQL")
+            label.set_text(p.lb, "EQL")
     ssl.push(np)
     if ssl.size() > maxLiq
         killPool(ssl.shift())
@@ -152,15 +166,15 @@ if bsl.size() > 0
             else if high > p.px
                 line.set_x2(p.ln, bar_index)
                 line.set_style(p.ln, line.style_solid)
-                label.new(bar_index, high, "Swept BSL", style = label.style_label_down, color = color.new(cBSL, 0), textcolor = color.white, size = txt)
+                sweepLabels.push(label.new(bar_index, high, "✕ BSL", style = label.style_label_down, color = color.new(cBSL, 0), textcolor = color.white, size = size.small))
+                keepLast(sweepLabels, keepSweep)
                 label.delete(p.lb)
                 sweepHighBar := bar_index
                 sweepHighPx := high
                 alert(syminfo.ticker + " swept buy-side liquidity " + str.tostring(p.px, format.mintick) + " (wick above, close back below)", alert.freq_once_per_bar_close)
                 bsl.remove(k)
             else
-                line.set_x2(p.ln, bar_index)
-                label.set_x(p.lb, bar_index + 3)
+                line.set_x2(p.ln, bar_index + 8)
 if ssl.size() > 0
     for k = ssl.size() - 1 to 0
         Pool p = ssl.get(k)
@@ -172,20 +186,20 @@ if ssl.size() > 0
             else if low < p.px
                 line.set_x2(p.ln, bar_index)
                 line.set_style(p.ln, line.style_solid)
-                label.new(bar_index, low, "Swept SSL", style = label.style_label_up, color = color.new(cSSL, 0), textcolor = color.white, size = txt)
+                sweepLabels.push(label.new(bar_index, low, "✕ SSL", style = label.style_label_up, color = color.new(cSSL, 0), textcolor = color.white, size = size.small))
+                keepLast(sweepLabels, keepSweep)
                 label.delete(p.lb)
                 sweepLowBar := bar_index
                 sweepLowPx := low
                 alert(syminfo.ticker + " swept sell-side liquidity " + str.tostring(p.px, format.mintick) + " (wick below, close back above)", alert.freq_once_per_bar_close)
                 ssl.remove(k)
             else
-                line.set_x2(p.ln, bar_index)
-                label.set_x(p.lb, bar_index + 3)
+                line.set_x2(p.ln, bar_index + 8)
 
 // ---------- structure breaks + order blocks ----------
 addZone(array<Zone> arr, int dir, float top, float bot, int born, color col, string name, int maxN) =>
-    Zone z = Zone.new(dir, top, bot, born, box.new(born, top, bar_index + 5, bot, border_color = color.new(col, 30), bgcolor = col,
-         extend = extend.right, text = name, text_color = color.white, text_size = txt, text_halign = text.align_left), false)
+    Zone z = Zone.new(dir, top, bot, born, box.new(born, top, bar_index + 8, bot, border_color = color.new(col, 30), bgcolor = col,
+         text = zoneText ? name : "", text_color = color.white, text_size = size.small, text_halign = text.align_left), col, false)
     arr.push(z)
     if arr.size() > maxN * 2
         Zone old = arr.shift()
@@ -195,8 +209,11 @@ addZone(array<Zone> arr, int dir, float top, float bot, int born, color col, str
 if not na(lastH) and not hBroken and close > lastH
     string kind = trend == 1 ? "BOS" : "CHoCH"
     if showStruct
-        line.new(lastHi, lastH, bar_index, lastH, color = cUp, style = line.style_dashed, width = 2)
-        label.new(math.round((lastHi + bar_index) / 2), lastH, kind, style = label.style_label_down, color = color.new(cUp, 0), textcolor = color.white, size = txt)
+        structLines.push(line.new(lastHi, lastH, bar_index, lastH, color = cUp, style = line.style_dashed, width = 1))
+        structLabels.push(label.new(math.round((lastHi + bar_index) / 2), lastH, kind, style = label.style_label_down, color = color.new(cUp, 0), textcolor = color.white, size = size.small))
+        while structLines.size() > keepStruct
+            line.delete(structLines.shift())
+        keepLast(structLabels, keepStruct)
     // order block: last down-close candle at or before the lowest low of the leg that broke structure
     int span = math.min(bar_index - (na(lastLi) ? bar_index - 20 : lastLi), 300)
     int lowK = 0
@@ -213,7 +230,7 @@ if not na(lastH) and not hBroken and close > lastH
     alert(syminfo.ticker + " " + kind + " up: closed above " + str.tostring(lastH, format.mintick), alert.freq_once_per_bar_close)
     lastBreak := kind + " up @ " + str.tostring(lastH, format.mintick)
     if kind == "CHoCH" and not na(sweepLowBar) and bar_index - sweepLowBar <= 10
-        setupTxt := "LONG armed: SSL sweep " + str.tostring(sweepLowPx, format.mintick) + " → CHoCH. Wait for a retest of the newest bull FVG"
+        setupTxt := "LONG armed: SSL sweep " + str.tostring(sweepLowPx, format.mintick) + " → CHoCH · wait for bull FVG retest"
         setupStop := sweepLowPx - 0.1 * atr
         alert(syminfo.ticker + " setup armed: sell-side sweep then CHoCH up. Watch the bull FVG retest; stop below " + str.tostring(setupStop, format.mintick), alert.freq_once_per_bar_close)
     trend := 1
@@ -222,8 +239,11 @@ if not na(lastH) and not hBroken and close > lastH
 if not na(lastL) and not lBroken and close < lastL
     string kind = trend == -1 ? "BOS" : "CHoCH"
     if showStruct
-        line.new(lastLi, lastL, bar_index, lastL, color = cDn, style = line.style_dashed, width = 2)
-        label.new(math.round((lastLi + bar_index) / 2), lastL, kind, style = label.style_label_up, color = color.new(cDn, 0), textcolor = color.white, size = txt)
+        structLines.push(line.new(lastLi, lastL, bar_index, lastL, color = cDn, style = line.style_dashed, width = 1))
+        structLabels.push(label.new(math.round((lastLi + bar_index) / 2), lastL, kind, style = label.style_label_up, color = color.new(cDn, 0), textcolor = color.white, size = size.small))
+        while structLines.size() > keepStruct
+            line.delete(structLines.shift())
+        keepLast(structLabels, keepStruct)
     int span = math.min(bar_index - (na(lastHi) ? bar_index - 20 : lastHi), 300)
     int hiK = 0
     for k = 0 to span
@@ -239,7 +259,7 @@ if not na(lastL) and not lBroken and close < lastL
     alert(syminfo.ticker + " " + kind + " down: closed below " + str.tostring(lastL, format.mintick), alert.freq_once_per_bar_close)
     lastBreak := kind + " down @ " + str.tostring(lastL, format.mintick)
     if kind == "CHoCH" and not na(sweepHighBar) and bar_index - sweepHighBar <= 10
-        setupTxt := "SHORT armed: BSL sweep " + str.tostring(sweepHighPx, format.mintick) + " → CHoCH. Wait for a retest of the newest bear FVG"
+        setupTxt := "SHORT armed: BSL sweep " + str.tostring(sweepHighPx, format.mintick) + " → CHoCH · wait for bear FVG retest"
         setupStop := sweepHighPx + 0.1 * atr
         alert(syminfo.ticker + " setup armed: buy-side sweep then CHoCH down. Watch the bear FVG retest; stop above " + str.tostring(setupStop, format.mintick), alert.freq_once_per_bar_close)
     trend := -1
@@ -289,6 +309,17 @@ if obs.size() > 0
                 z.touched := true
                 alert(syminfo.ticker + " testing " + (z.dir == 1 ? "bull" : "bear") + " order block " + str.tostring(z.bot, format.mintick) + "–" + str.tostring(z.top, format.mintick), alert.freq_once_per_bar)
 
+showZone(Zone z) =>
+    bool far = math.abs((z.top + z.bot) / 2 - close) / close * 100 > zoneDist
+    box.set_right(z.bx, bar_index + 8)
+    box.set_bgcolor(z.bx, far ? color.new(z.col, 100) : z.col)
+    box.set_border_color(z.bx, far ? color.new(z.col, 100) : color.new(z.col, 30))
+
+for z in fvgs
+    showZone(z)
+for z in obs
+    showZone(z)
+
 // armed setup: entry on the first retest of the newest FVG in the setup's direction
 if setupTxt != "None armed" and not na(setupStop)
     int sdir = str.startswith(setupTxt, "LONG") ? 1 : -1
@@ -327,7 +358,7 @@ var line eqLn = na
 var array<line> vpLines = array.new<line>()
 var array<label> vpLabels = array.new<label>()
 var table tb = table.new(tblPos == "Top right" ? position.top_right : tblPos == "Bottom right" ? position.bottom_right : tblPos == "Top left" ? position.top_left : position.bottom_left,
-     2, 11, bgcolor = color.new(chart.bg_color, 0), border_color = color.new(color.gray, 50), border_width = 1, frame_color = color.new(color.gray, 50), frame_width = 1)
+     2, 9, bgcolor = color.new(chart.bg_color, 0), border_color = color.new(color.gray, 50), border_width = 1, frame_color = color.new(color.gray, 50), frame_width = 1)
 
 row(int r, string k, string v, color c) =>
     table.cell(tb, 0, r, k, text_color = chart.fg_color, text_size = txt, text_halign = text.align_left)
@@ -355,8 +386,8 @@ if barstate.islast
     line.delete(eqLn)
     if showPD and not na(eq)
         int x0 = trend == 1 ? lastLi : lastHi
-        pBox := box.new(x0, rHi, bar_index + 20, eq, border_color = color.new(cDn, 100), bgcolor = color.new(cDn, 93), text = "Premium", text_color = color.new(cDn, 0), text_size = txt, text_halign = text.align_right, text_valign = text.align_top)
-        dBox := box.new(x0, eq, bar_index + 20, rLo, border_color = color.new(cUp, 100), bgcolor = color.new(cUp, 93), text = "Discount", text_color = color.new(cUp, 0), text_size = txt, text_halign = text.align_right, text_valign = text.align_bottom)
+        pBox := box.new(x0, rHi, bar_index + 20, eq, border_color = color.new(cDn, 100), bgcolor = color.new(cDn, 95), text = "Premium", text_color = color.new(cDn, 40), text_size = size.small, text_halign = text.align_left, text_valign = text.align_top)
+        dBox := box.new(x0, eq, bar_index + 20, rLo, border_color = color.new(cUp, 100), bgcolor = color.new(cUp, 95), text = "Discount", text_color = color.new(cUp, 40), text_size = size.small, text_halign = text.align_left, text_valign = text.align_bottom)
         eqLn := line.new(x0, eq, bar_index + 20, eq, color = color.gray, style = line.style_dashed)
     // volume profile over the last vpBars bars
     for l in vpLines
@@ -403,12 +434,12 @@ if barstate.islast
             vVAH := bot + (up + 1) * step
             vVAL := bot + dn * step
             float avg = tot / vpRows
-            vpLines.push(line.new(bar_index - nb, vPOC, bar_index + 20, vPOC, color = cVol, width = 2))
-            vpLabels.push(label.new(bar_index + 20, vPOC, "POC (volume king) " + fmt(vPOC), style = label.style_label_left, color = color.new(cVol, 0), textcolor = color.white, size = txt))
-            vpLines.push(line.new(bar_index - nb, vVAH, bar_index + 20, vVAH, color = color.new(cVol, 40), style = line.style_dashed))
-            vpLabels.push(label.new(bar_index + 20, vVAH, "VAH " + fmt(vVAH), style = label.style_label_left, color = color.new(cVol, 30), textcolor = color.white, size = txt))
-            vpLines.push(line.new(bar_index - nb, vVAL, bar_index + 20, vVAL, color = color.new(cVol, 40), style = line.style_dashed))
-            vpLabels.push(label.new(bar_index + 20, vVAL, "VAL " + fmt(vVAL), style = label.style_label_left, color = color.new(cVol, 30), textcolor = color.white, size = txt))
+            vpLines.push(line.new(bar_index - nb, vPOC, bar_index + rightX, vPOC, color = cVol, width = 2))
+            vpLabels.push(label.new(bar_index + rightX, vPOC, "POC " + fmt(vPOC), style = label.style_label_left, color = color.new(cVol, 0), textcolor = color.white, size = txt))
+            vpLines.push(line.new(bar_index - nb, vVAH, bar_index + rightX, vVAH, color = color.new(cVol, 40), style = line.style_dashed))
+            vpLabels.push(label.new(bar_index + rightX, vVAH, "VAH " + fmt(vVAH), style = label.style_label_left, color = color.new(cVol, 30), textcolor = color.white, size = txt))
+            vpLines.push(line.new(bar_index - nb, vVAL, bar_index + rightX, vVAL, color = color.new(cVol, 40), style = line.style_dashed))
+            vpLabels.push(label.new(bar_index + rightX, vVAL, "VAL " + fmt(vVAL), style = label.style_label_left, color = color.new(cVol, 30), textcolor = color.white, size = txt))
             for j = 1 to vpRows - 2
                 if j != poc and vol.get(j) > vol.get(j - 1) and vol.get(j) >= vol.get(j + 1) and vol.get(j) > 1.2 * avg
                     float px = bot + (j + 0.5) * step
@@ -429,29 +460,28 @@ if barstate.islast
     for z in fvgs
         if z.dir == 1 and z.top < close and (na(bestD) or z.top > bestD)
             bestD := z.top
-            dem := "FVG " + fmt(z.bot) + "–" + fmt(z.top)
+            dem := "D: FVG " + fmt(z.bot) + "–" + fmt(z.top)
         if z.dir == -1 and z.bot > close and (na(bestS) or z.bot < bestS)
             bestS := z.bot
-            sup := "FVG " + fmt(z.bot) + "–" + fmt(z.top)
+            sup := "S: FVG " + fmt(z.bot) + "–" + fmt(z.top)
     for z in obs
         if z.dir == 1 and z.top < close and (na(bestD) or z.top > bestD)
             bestD := z.top
-            dem := "OB " + fmt(z.bot) + "–" + fmt(z.top)
+            dem := "D: OB " + fmt(z.bot) + "–" + fmt(z.top)
         if z.dir == -1 and z.bot > close and (na(bestS) or z.bot < bestS)
             bestS := z.bot
-            sup := "OB " + fmt(z.bot) + "–" + fmt(z.top)
-    string draw = trend == 1 ? "Buy-side liquidity " + fmt(nBSL) : trend == -1 ? "Sell-side liquidity " + fmt(nSSL) : "–"
-    string zoneTxt = na(eq) ? "–" : (close > eq ? "Premium (above " + fmt(eq) + ")" : "Discount (below " + fmt(eq) + ")")
-    string inval = trend == 1 ? "Close below " + fmt(lastL) + " (protected low)" : trend == -1 ? "Close above " + fmt(lastH) + " (protected high)" : "–"
+            sup := "S: OB " + fmt(z.bot) + "–" + fmt(z.top)
+    string draw = trend == 1 ? (na(nBSL) ? "BSL above (new highs)" : "BSL " + fmt(nBSL)) : trend == -1 ? (na(nSSL) ? "SSL below (new lows)" : "SSL " + fmt(nSSL)) : "–"
+    string zoneTxt = na(eq) ? "–" : (close > eq ? "Premium · EQ " + fmt(eq) : "Discount · EQ " + fmt(eq))
+    string inval = trend == 1 ? "invalid < " + fmt(lastL) : trend == -1 ? "invalid > " + fmt(lastH) : "–"
     if showTbl
-        row(0, "Structure", (trend == 1 ? "Bullish" : trend == -1 ? "Bearish" : "Unset") + " · last " + lastBreak, trend == 1 ? cUp : trend == -1 ? cDn : chart.fg_color)
+        row(0, "Structure", (trend == 1 ? "Bullish" : trend == -1 ? "Bearish" : "Unset") + " · " + lastBreak, trend == 1 ? cUp : trend == -1 ? cDn : chart.fg_color)
         row(1, "Location", zoneTxt, chart.fg_color)
         row(2, "Next draw", draw, trend == 1 ? cBSL : cSSL)
-        row(3, "Nearest demand", dem, cUp)
-        row(4, "Nearest supply", sup, cDn)
-        row(5, "Short-term flip", "Up on close > " + fmt(intH) + " · down on close < " + fmt(intL), chart.fg_color)
-        row(6, "Invalidation", inval, chart.fg_color)
-        row(7, "Volume", "POC " + fmt(vPOC) + " · value " + fmt(vVAL) + "–" + fmt(vVAH), cVol)
-        row(8, "Setup", setupTxt, chart.fg_color)
-        row(9, "Tested (daily, 25y)", "Sweep→CHoCH→FVG long: 40% hit 2R vs 29% random · FVG/OB alone ≈ random", chart.fg_color)
-        row(10, "Odds", "Bull draw reached 68% (distance alone: 67%) · bear draw 55% (66%) · FVGs touched in 20 bars 84%", chart.fg_color)
+        row(3, "Demand / supply", dem + "  |  " + sup, chart.fg_color)
+        row(4, "Flip / invalid", "↑ " + fmt(intH) + " · ↓ " + fmt(intL) + " · " + inval, chart.fg_color)
+        row(5, "Volume", "POC " + fmt(vPOC) + " · VA " + fmt(vVAL) + "–" + fmt(vVAH), cVol)
+        row(6, "Setup", setupTxt, chart.fg_color)
+        if showStats
+            row(7, "Tested", "Sweep→CHoCH→FVG long 40% to 2R vs 29% random · FVG/OB alone ≈ random", chart.fg_color)
+            row(8, "Odds", "Bull draw 68% (67% by distance) · bear draw 55% (66%) · FVG touched ≤20 bars 84%", chart.fg_color)
