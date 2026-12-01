@@ -46,6 +46,8 @@ for d in tk:
     t1 = p.get('t1') if p else st.get('t1')
     t2 = p.get('t2') if p else st.get('t2')
     trig = p.get('trigger') if p else None
+    if t1 is not None and t2 is not None and abs(t2 - t1) < 1e-9:
+        t2 = None
     side = (p.get('side') if p else st.get('side')) or 'long'
     res = [r['price'] for r in (d.get('res') or [])][:2] + [None, None]
     sup = [r['price'] for r in (d.get('sup') or [])][:2] + [None, None]
@@ -126,11 +128,17 @@ mktTrend = trendOf(spy_c, spy_200, spy_50, spy_50_10)
 
 // ---------- drawing ----------
 var array<line>  dLines  = array.new<line>()
+var array<float> dPrices = array.new<float>()
 var array<label> dLabels = array.new<label>()
 var box zoneBox = na
 
 lvl(float p, string txt, color col, string sty) =>
-    if not na(p)
+    near = false
+    for q in dPrices
+        if math.abs(q - p) <= p * 0.0004
+            near := true
+    if not na(p) and not near
+        array.push(dPrices, p)
         st = sty == "dash" ? line.style_dashed : sty == "dot" ? line.style_dotted : line.style_solid
         array.push(dLines, line.new(bar_index - 1, p, bar_index, p, extend = extend.both, color = col, style = st, width = 1))
         array.push(dLabels, label.new(bar_index + 2, p, txt + " " + str.tostring(p, format.mintick), style = label.style_label_left,
@@ -149,7 +157,24 @@ if barstate.islast
         label.delete(b)
     array.clear(dLines)
     array.clear(dLabels)
+    array.clear(dPrices)
     box.delete(zoneBox)
+    if showLines
+        lvl(bull, "Bull line", cBull, "solid")
+        lvl(bear, "Bear line", cBear, "solid")
+        lvl(res1, "Resistance", cBear, "dash")
+        lvl(res2, "Resistance 2", cBear, "dot")
+        lvl(sup1, "Support", cBull, "dash")
+        lvl(sup2, "Support 2", cBull, "dot")
+    if showDesk
+        if not na(eLo) and not na(eHi)
+            zoneBox := box.new(bar_index - 40, eHi, bar_index + 10, eLo, border_color = color.new(isShort ? cBear : cBull, 40),
+                 bgcolor = color.new(isShort ? cBear : cBull, 88), extend = extend.right, text = isShort ? "Short zone" : "Entry zone",
+                 text_color = isShort ? cBear : cBull, text_size = size.small, text_halign = text.align_left)
+        lvl(trig, "Trigger (close)", color.new(#1d5fbf, 0), "dash")
+        lvl(stp, "Stop", cBear, "solid")
+        lvl(tg1, "Target 1", cBull, "dash")
+        lvl(tg2, "Target 2", cBull, "solid")
     if showMA
         lvl(d_sma20, "20-day", cMA, "dot")
         lvl(d_sma50, "50-day", cMA, "dash")
@@ -169,22 +194,6 @@ if barstate.islast
     if showATR
         lvl(pdc + d_atr, "ATR move up", cMA, "dot")
         lvl(pdc - d_atr, "ATR move down", cMA, "dot")
-    if showLines
-        lvl(bull, "Bull line", cBull, "solid")
-        lvl(bear, "Bear line", cBear, "solid")
-        lvl(res1, "Resistance", cBear, "dash")
-        lvl(res2, "Resistance 2", cBear, "dot")
-        lvl(sup1, "Support", cBull, "dash")
-        lvl(sup2, "Support 2", cBull, "dot")
-    if showDesk
-        if not na(eLo) and not na(eHi)
-            zoneBox := box.new(bar_index - 40, eHi, bar_index + 10, eLo, border_color = color.new(isShort ? cBear : cBull, 40),
-                 bgcolor = color.new(isShort ? cBear : cBull, 88), extend = extend.right, text = isShort ? "Short zone" : "Entry zone",
-                 text_color = isShort ? cBear : cBull, text_size = size.small, text_halign = text.align_left)
-        lvl(trig, "Trigger (close)", color.new(#1d5fbf, 0), "dash")
-        lvl(stp, "Stop", cBear, "solid")
-        lvl(tg1, "Target 1", cBull, "dash")
-        lvl(tg2, "Target 2", cBull, "solid")
     if showOpt
         lvl(cWall, "Call wall (OI)", cOpt, "dash")
         lvl(pWall, "Put wall (OI)", cOpt, "dash")
@@ -193,7 +202,7 @@ if barstate.islast
 
 // ---------- notes table ----------
 pos = tblPos == "Top right" ? position.top_right : tblPos == "Bottom right" ? position.bottom_right : tblPos == "Top left" ? position.top_left : position.bottom_left
-var table tb = table.new(pos, 2, 9, bgcolor = color.new(color.white, 8), border_color = color.new(color.gray, 70), border_width = 1, frame_color = color.new(color.gray, 60), frame_width = 1)
+var table tb = table.new(pos, 2, 9, bgcolor = color.new(chart.bg_color, 5), border_color = color.new(color.gray, 70), border_width = 1, frame_color = color.new(color.gray, 60), frame_width = 1)
 
 cell(int r, string k, string v, color vc) =>
     table.cell(tb, 0, r, k, text_color = color.gray, text_size = size.small, text_halign = text.align_left)
@@ -203,13 +212,13 @@ pct(float a, float b) => na(a) or na(b) or b == 0 ? "–" : str.tostring(100 * (
 tcol(string t) => t == "Uptrend" ? cBull : t == "Downtrend" ? cBear : cPiv
 
 if showTable and barstate.islast
-    cell(0, "Desk ({asof})", "{compass.replace('"', "'")}", color.black)
+    cell(0, "Desk ({asof})", "{compass.replace('"', "'")}", chart.fg_color)
     cell(1, "Market (SPY)", mktTrend + " · SPY vs 200-day " + pct(spy_c, spy_200), tcol(mktTrend))
     cell(2, syminfo.ticker + " trend", trend + " · vs 200-day " + pct(close, d_sma200) + " · vs 50-day " + pct(close, d_sma50), tcol(trend))
-    cell(3, "Desk call", deskCall == "" ? "Not in the desk universe" : deskCall, color.black)
+    cell(3, "Desk call", deskCall == "" ? "Not in the desk universe" : deskCall, chart.fg_color)
     cell(4, "Why", deskWhy, color.gray)
-    cell(5, "RSI 2 / 14", str.tostring(d_rsi2, "#") + " / " + str.tostring(d_rsi14, "#") + "   ATR " + str.tostring(100 * d_atr / close, "#.#") + "%", color.black)
-    cell(6, "Plan", na(stp) ? "–" : (isShort ? "Short " : "Long ") + (na(eLo) ? "" : str.tostring(eLo, format.mintick) + "–" + str.tostring(eHi, format.mintick)) + " · stop " + str.tostring(stp, format.mintick) + " · T1 " + str.tostring(tg1, format.mintick) + " · T2 " + str.tostring(tg2, format.mintick), color.black)
+    cell(5, "RSI 2 / 14", str.tostring(d_rsi2, "#") + " / " + str.tostring(d_rsi14, "#") + "   ATR " + str.tostring(100 * d_atr / close, "#.#") + "%", chart.fg_color)
+    cell(6, "Plan", na(stp) ? "–" : (isShort ? "Short " : "Long ") + (na(eLo) ? "" : str.tostring(eLo, format.mintick) + "–" + str.tostring(eHi, format.mintick)) + " · stop " + str.tostring(stp, format.mintick) + " · T1 " + str.tostring(tg1, format.mintick) + (na(tg2) ? "" : " · T2 " + str.tostring(tg2, format.mintick)), chart.fg_color)
     cell(7, "Options", optNote == "" ? "Waiting for the options feed" : optNote, cOpt)
     cell(8, "{aitxt}", "Research only, not advice", color.gray)
 
