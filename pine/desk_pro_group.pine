@@ -35,7 +35,8 @@ cW = phone ? 10 : colW
 wrap(string s, int w) =>
     string out = ""
     string cur = ""
-    for word in str.split(s, " ")
+    array<string> words = str.split(s, " ")
+    for word in words
         if str.length(cur) + str.length(word) + 1 > w and str.length(cur) > 0
             out := out + cur + "\n"
             cur := word
