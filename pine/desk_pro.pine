@@ -1,11 +1,12 @@
 //@version=6
 // Desk Pro: the desk's levels + live smart-money structure + a plain-English coach, in one clean indicator.
-// Generated 2026-12-01 17:20 UTC from the desk's 2026-11-30 close. Hover any label for what it means and how it tends to play out.
+// Generated 2026-12-01 17:37 UTC from the desk's 2026-11-30 close. Hover any label for what it means and how it tends to play out.
 // Clean mode shows only the levels that matter now; Full mode shows everything. Research only, not financial advice.
 indicator("Desk Pro", overlay = true, max_lines_count = 200, max_labels_count = 200, max_boxes_count = 60, max_bars_back = 1000)
 
 // ---------------- settings ----------------
 gA = "View"
+layout   = input.string("Desktop", "Layout", options = ["Desktop", "Phone"], group = "View", tooltip = "Phone: fewer levels, smaller text, a short coach panel with wrapped lines. Use it in the TradingView phone app.")
 mode     = input.string("Clean", "Mode", options = ["Clean", "Full"], group = gA, tooltip = "Clean: only the closest, most important levels above and below price. Full: every level within range.")
 perSide  = input.int(3, "Levels above / below (Clean)", minval = 1, maxval = 8, group = gA)
 rangeATR = input.float(4.0, "Only show levels within (x daily ATR)", step = 0.5, group = gA)
@@ -24,7 +25,23 @@ intLen   = input.int(2, "Internal swing length", minval = 1, maxval = 5, group =
 fvgMin   = input.float(0.25, "Minimum FVG (x ATR)", step = 0.05, group = gC)
 vpBars   = input.int(120, "Volume profile bars", minval = 20, maxval = 500, group = gC)
 
-txt = txtOpt == "Small" ? size.small : txtOpt == "Large" ? size.large : size.normal
+phone = layout == "Phone"
+txt = phone ? size.small : txtOpt == "Small" ? size.small : txtOpt == "Large" ? size.large : size.normal
+nSide = phone ? math.min(perSide, 2) : perSide
+xOff = phone ? 2 : offX
+cW = phone ? 10 : colW
+
+// wrap long text onto several lines for the phone layout
+wrap(string s, int w) =>
+    string out = ""
+    string cur = ""
+    for word in str.split(s, " ")
+        if str.length(cur) + str.length(word) + 1 > w and str.length(cur) > 0
+            out := out + cur + "\n"
+            cur := word
+        else
+            cur := cur == "" ? word : cur + " " + word
+    out + cur
 cUp  = #14965a
 cDn  = #d0342c
 cBlu = #2f7ff5
@@ -473,7 +490,7 @@ if barstate.islast
                 score.push(Lr.get(i) - 10 * math.abs(p - close) / dAtr)
         if ids.size() > 0
             array<int> ord = score.sort_indices(order.descending)
-            int take = mode == "Full" ? ids.size() : math.min(perSide, ids.size())
+            int take = mode == "Full" ? ids.size() : math.min(nSide, ids.size())
             for j = 0 to take - 1
                 picks.push(ids.get(ord.get(j)))
     // always keep the plan stop and trigger if they exist and are within range
@@ -500,8 +517,8 @@ if barstate.islast
                 break
         lastCol.set(c, p)
         color col = Lc.get(i)
-        drawnL.push(line.new(bar_index - 60, p, bar_index + offX + c * colW, p, color = color.new(col, 30), style = line.style_dashed, width = 1))
-        drawnT.push(label.new(bar_index + offX + c * colW, p, Ln.get(i) + "  " + f(p), style = label.style_label_left, color = color.new(col, 5),
+        drawnL.push(line.new(bar_index - 60, p, bar_index + xOff + c * cW, p, color = color.new(col, 30), style = line.style_dashed, width = 1))
+        drawnT.push(label.new(bar_index + xOff + c * cW, p, Ln.get(i) + "  " + f(p), style = label.style_label_left, color = color.new(col, 5),
              textcolor = cWht, size = txt, tooltip = Lt.get(i)))
 
     // nearest demand / supply zones, drawn only near price
@@ -517,18 +534,18 @@ if barstate.islast
         szBot := sz.bot
     if showZones
         if not na(dz) and close - dz.top <= lim
-            drawnB.push(box.new(math.max(dz.born, bar_index - 80), dz.top, bar_index + offX, dz.bot, border_color = color.new(cUp, 40), bgcolor = color.new(cUp, 82)))
+            drawnB.push(box.new(math.max(dz.born, bar_index - 80), dz.top, bar_index + xOff, dz.bot, border_color = color.new(cUp, 40), bgcolor = color.new(cUp, 82)))
             drawnT.push(label.new(math.max(dz.born, bar_index - 80), dz.bot, "Demand · " + (dz.ob ? "OB" : "FVG"), style = label.style_label_upper_left, color = color.new(cUp, 100), textcolor = cUp, size = size.small,
                  tooltip = "DEMAND " + f(dz.bot) + "–" + f(dz.top) + " (" + (dz.ob ? "order block" : "fair value gap") + "): the nearest zone below where buyers stepped in hard. Pullbacks often react here. On its own it tested no better than random; it matters most after a sell-side sweep and a CHoCH up."))
         if not na(sz) and sz.bot - close <= lim
-            drawnB.push(box.new(math.max(sz.born, bar_index - 80), sz.top, bar_index + offX, sz.bot, border_color = color.new(cDn, 40), bgcolor = color.new(cDn, 82)))
+            drawnB.push(box.new(math.max(sz.born, bar_index - 80), sz.top, bar_index + xOff, sz.bot, border_color = color.new(cDn, 40), bgcolor = color.new(cDn, 82)))
             drawnT.push(label.new(math.max(sz.born, bar_index - 80), sz.top, "Supply · " + (sz.ob ? "OB" : "FVG"), style = label.style_label_lower_left, color = color.new(cDn, 100), textcolor = cDn, size = size.small,
                  tooltip = "SUPPLY " + f(sz.bot) + "–" + f(sz.top) + " (" + (sz.ob ? "order block" : "fair value gap") + "): the nearest zone above where sellers pushed price down fast. Rallies often stall here, especially in bearish structure."))
         if armed != 0 and not na(armEntry)
             float tgt = armEntry + armed * 2 * math.abs(armEntry - armStop)
-            drawnL.push(line.new(bar_index - 10, armEntry, bar_index + offX, armEntry, color = cWht, width = 2))
-            drawnL.push(line.new(bar_index - 10, armStop, bar_index + offX, armStop, color = cDn, width = 2))
-            drawnL.push(line.new(bar_index - 10, tgt, bar_index + offX, tgt, color = cUp, width = 2))
+            drawnL.push(line.new(bar_index - 10, armEntry, bar_index + xOff, armEntry, color = cWht, width = 2))
+            drawnL.push(line.new(bar_index - 10, armStop, bar_index + xOff, armStop, color = cDn, width = 2))
+            drawnL.push(line.new(bar_index - 10, tgt, bar_index + xOff, tgt, color = cUp, width = 2))
             drawnT.push(label.new(bar_index - 10, armEntry, armed == 1 ? "LONG setup: retest" : "SHORT setup: retest", style = label.style_label_right, color = color.new(color.gray, 0), textcolor = cWht, size = txt,
                  tooltip = "Tested pattern: liquidity sweep → CHoCH → FVG retest. Entry " + f(armEntry) + ", stop " + f(armStop) + ", 2R target " + f(tgt) + ". On daily data the long version hit 2R 40% of the time (random 29%); the short version beat random but still lost money."))
 
@@ -615,7 +632,13 @@ if barstate.islast
         means := "Not enough swings on this timeframe."
         watch := "Try the 1H, 4H or daily chart."
         tip := ""
-    if showCoach
+    if showCoach and phone
+        table.clear(coach, 0, 0, 1, 7)
+        crow(0, syminfo.ticker, deskQ + " · " + sit, sc)
+        crow(1, "Means", wrap(means, 34), chart.fg_color)
+        crow(2, "Watch", wrap(watch, 34), chart.fg_color)
+        crow(3, "Tip", wrap(tip, 34), cGry)
+    else if showCoach
         crow(0, "Market", "Desk " + deskQ + " · " + deskAct + " · SPY " + pc(spyC, spy200) + " vs 200d", qc)
         crow(1, syminfo.ticker + (holding ? " (holding)" : ""), dTrend + " daily · " + (trend == 1 ? "bullish" : trend == -1 ? "bearish" : "no") + " structure (" + lastBreak + ")" + (na(eq) ? "" : prem ? " · premium" : " · discount"), dTrend == "Uptrend" ? cUp : dTrend == "Downtrend" ? cDn : cGld)
         crow(2, "Situation", sit, sc)
