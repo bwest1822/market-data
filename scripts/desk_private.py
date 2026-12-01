@@ -128,6 +128,14 @@ def main():
             px, pc, c = price(t); aich.append(100 * (px / pc - 1))
         except Exception:
             pass
+    gauges = []
+    for t, name, read in (('VIXY', 'Volatility (VIXY)', 'up = fear rising'), ('HYG', 'High-yield bonds (HYG)', 'up = risk appetite'),
+                          ('TLT', 'Long Treasuries (TLT)', 'up = yields falling'), ('UUP', 'US dollar (UUP)', 'up = tighter conditions'), ('GLD', 'Gold (GLD)', 'up = hedging demand')):
+        try:
+            px, pc, c = price(t)
+            gauges.append(dict(t=t, name=name, read=read, chg=r2(100 * (px / pc - 1)), chg5=r2(100 * (px / c[-6] - 1)), above50=bool(sma(c, 50) and px > sma(c, 50))))
+        except Exception:
+            pass
     spy = smc.levels('SPY', stats)
     out['market'] = dict(indexes=idx, sectors_lead=sect[:3], sectors_lag=sect[-3:], ai_avg=r2(sum(aich) / len(aich)) if aich else None,
                          ai_state=(mk.get('ai') or {}).get('state'), ai_score=(mk.get('ai') or {}).get('score'),
@@ -136,7 +144,7 @@ def main():
                          spy=dict(structure=spy['trend'], zone=spy['dealing_range']['zone'], flip_up=spy['internal']['flip_up'],
                                   flip_down=spy['internal']['flip_down'], invalidation=spy['next']['invalidation'], draw=spy['next']['draw'],
                                   ma200=r2(sma(closes('SPY')[0], 200))),
-                         watch=mk.get('watch', [])[:4], plan=mk.get('plan', [])[:4])
+                         watch=mk.get('watch', [])[:4], plan=mk.get('plan', [])[:4], gauges=gauges)
     # holdings
     hold, total_val, at_risk, ai_val = [], 0.0, 0.0, 0.0
     for t in HOLDINGS:

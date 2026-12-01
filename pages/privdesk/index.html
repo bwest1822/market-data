@@ -132,6 +132,7 @@ function renderToday(){const m=D.market,dk=D.desk;const q=(dk.quality||'').toLow
    <div class="chips"><span class="chip a">Flip up ${num(m.spy.flip_up)}</span><span class="chip">200-day ${num(m.spy.ma200)}</span><span class="chip b">Flip down ${num(m.spy.flip_down)}</span></div>
    <div class="k">Structure turns bullish</div><div>On a close above ${num(m.spy.invalidation)}. Next draw ${num(m.spy.draw)}.</div>
    <div class="k">Options</div><div>${esc(D.options_read)}</div></div>
+  ${(m.gauges||[]).length?`<div class="card"><div class="k" style="margin-top:0">Sentiment gauges</div><table><tbody>${m.gauges.map(g=>`<tr><td><b>${esc(g.name)}</b><div class="gray" style="font-size:13px">${esc(g.read)}</div></td><td class="n ${cls(g.chg)}">${pct(g.chg)}</td><td class="n gray">5d ${pct(g.chg5)}</td></tr>`).join('')}</tbody></table></div>`:''}
   <div class="card"><div class="k" style="margin-top:0">Levels to watch</div><ul>${(m.watch||[]).map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>
   <div class="card"><div class="k" style="margin-top:0">Game plan</div><ul>${(m.plan||[]).map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div></div>
   <p class="note">${esc(dk.headline)}</p>`}
