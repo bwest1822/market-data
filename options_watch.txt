@@ -1,0 +1,15 @@
+# Tickers for the options snapshot (holdings, indexes, desk setups)
+IREN
+NBIS
+NVDA
+OKLO
+GOOG
+ORCL
+SPY
+QQQ
+IWM
+TSLA
+AAPL
+KO
+HD
+RTX
