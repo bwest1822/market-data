@@ -1,0 +1,523 @@
+{
+ "index": {
+  "fvg": {
+   "n": 5532,
+   "touch20": 83.8,
+   "ce20": 75.0,
+   "fill20": 67.2,
+   "fill60": 80.5,
+   "median_days_to_touch": 1,
+   "trade_2R_win": 31.4,
+   "trade_n": 4989,
+   "random_2R_win": 34.6
+  },
+  "ob": {
+   "n": 1112,
+   "hold_2R": 31.6,
+   "random_2R": 30.8
+  },
+  "sweep": {
+   "n": 1388,
+   "reversal_2R": 29.6,
+   "random_2R": 32.4
+  },
+  "variants": {
+   "fvg_with_trend": {
+    "n": 3166,
+    "win_2R": 31.0,
+    "random_2R": 34.4
+   },
+   "fvg_trend_200": {
+    "n": 2478,
+    "win_2R": 31.6,
+    "random_2R": 34.8
+   },
+   "fvg_discount": {
+    "n": 1237,
+    "win_2R": 28.1,
+    "random_2R": 34.3
+   },
+   "ob_choch": {
+    "n": 573,
+    "win_2R": 30.0,
+    "random_2R": 29.0
+   },
+   "ob_with_trend_200": {
+    "n": 454,
+    "win_2R": 34.8,
+    "random_2R": 34.1
+   },
+   "ict_model": {
+    "n": 83,
+    "win_2R": 36.1,
+    "random_2R": 21.1
+   },
+   "ict_long": {
+    "n": 46,
+    "win_2R": 43.5,
+    "random_2R": 26.1
+   },
+   "ict_short": {
+    "n": 37,
+    "win_2R": 27.0,
+    "random_2R": 14.9
+   },
+   "ict_long_above200": {
+    "n": 19,
+    "win_2R": 42.1,
+    "random_2R": 26.3
+   },
+   "ict_long_pre2015": {
+    "n": 22,
+    "win_2R": 50.0,
+    "random_2R": 29.5
+   },
+   "ict_long_2015on": {
+    "n": 24,
+    "win_2R": 37.5,
+    "random_2R": 22.9
+   }
+  },
+  "draw": {
+   "bull": 70.1,
+   "bull_distance_odds": 69.9,
+   "bear_distance_odds": 64.6,
+   "bull_n": 561,
+   "bear": 57.7,
+   "bear_n": 523,
+   "median_days": 5
+  },
+  "breaks": {
+   "choch_up": {
+    "n": 292,
+    "avg20": 1.29
+   },
+   "choch_dn": {
+    "n": 339,
+    "avg20": 1.24
+   },
+   "bos_up": {
+    "n": 269,
+    "avg20": 0.55
+   },
+   "bos_dn": {
+    "n": 184,
+    "avg20": 1.55
+   },
+   "drift": {
+    "n": 5473,
+    "avg20": 0.82
+   }
+  }
+ },
+ "stock": {
+  "fvg": {
+   "n": 67969,
+   "touch20": 84.4,
+   "ce20": 75.6,
+   "fill20": 67.6,
+   "fill60": 80.7,
+   "median_days_to_touch": 1,
+   "trade_2R_win": 29.7,
+   "trade_n": 61806,
+   "random_2R_win": 33.5
+  },
+  "ob": {
+   "n": 14848,
+   "hold_2R": 32.1,
+   "random_2R": 32.0
+  },
+  "sweep": {
+   "n": 19201,
+   "reversal_2R": 31.5,
+   "random_2R": 32.3
+  },
+  "variants": {
+   "fvg_with_trend": {
+    "n": 39207,
+    "win_2R": 29.9,
+    "random_2R": 33.5
+   },
+   "fvg_trend_200": {
+    "n": 29829,
+    "win_2R": 30.4,
+    "random_2R": 34.0
+   },
+   "fvg_discount": {
+    "n": 16548,
+    "win_2R": 29.1,
+    "random_2R": 33.3
+   },
+   "ob_choch": {
+    "n": 7522,
+    "win_2R": 30.8,
+    "random_2R": 31.1
+   },
+   "ob_with_trend_200": {
+    "n": 6044,
+    "win_2R": 34.0,
+    "random_2R": 33.4
+   },
+   "ict_model": {
+    "n": 1239,
+    "win_2R": 33.5,
+    "random_2R": 23.4
+   },
+   "ict_long": {
+    "n": 588,
+    "win_2R": 39.6,
+    "random_2R": 28.5
+   },
+   "ict_short": {
+    "n": 651,
+    "win_2R": 28.0,
+    "random_2R": 18.8
+   },
+   "ict_long_above200": {
+    "n": 245,
+    "win_2R": 38.0,
+    "random_2R": 29.4
+   },
+   "ict_long_pre2015": {
+    "n": 312,
+    "win_2R": 34.0,
+    "random_2R": 27.2
+   },
+   "ict_long_2015on": {
+    "n": 276,
+    "win_2R": 46.0,
+    "random_2R": 29.9
+   }
+  },
+  "draw": {
+   "bull": 67.6,
+   "bull_distance_odds": 67.1,
+   "bear_distance_odds": 65.9,
+   "bull_n": 8131,
+   "bear": 55.3,
+   "bear_n": 7620,
+   "median_days": 5.0
+  },
+  "breaks": {
+   "choch_up": {
+    "n": 4092,
+    "avg20": 1.66
+   },
+   "choch_dn": {
+    "n": 4492,
+    "avg20": 1.99
+   },
+   "bos_up": {
+    "n": 4039,
+    "avg20": 1.43
+   },
+   "bos_dn": {
+    "n": 3128,
+    "avg20": 3.01
+   },
+   "drift": {
+    "n": 75702,
+    "avg20": 1.72
+   }
+  }
+ },
+ "per_ticker": {
+  "AAPL": {
+   "fvg_fill20": 64.4,
+   "n": 1400
+  },
+  "ABBV": {
+   "fvg_fill20": 66.1,
+   "n": 514
+  },
+  "AMAT": {
+   "fvg_fill20": 69.0,
+   "n": 1251
+  },
+  "AMD": {
+   "fvg_fill20": 63.6,
+   "n": 1327
+  },
+  "AMZN": {
+   "fvg_fill20": 65.2,
+   "n": 1288
+  },
+  "ANET": {
+   "fvg_fill20": 67.1,
+   "n": 586
+  },
+  "APLD": {
+   "fvg_fill20": 70.9,
+   "n": 1010
+  },
+  "AVGO": {
+   "fvg_fill20": 67.2,
+   "n": 804
+  },
+  "AXP": {
+   "fvg_fill20": 69.8,
+   "n": 1235
+  },
+  "BAC": {
+   "fvg_fill20": 66.8,
+   "n": 1285
+  },
+  "CAT": {
+   "fvg_fill20": 64.9,
+   "n": 1352
+  },
+  "CORZ": {
+   "fvg_fill20": 65.0,
+   "n": 103
+  },
+  "COST": {
+   "fvg_fill20": 66.9,
+   "n": 1056
+  },
+  "CRWV": {
+   "fvg_fill20": 78.5,
+   "n": 79
+  },
+  "CSCO": {
+   "fvg_fill20": 66.9,
+   "n": 1134
+  },
+  "CVX": {
+   "fvg_fill20": 68.6,
+   "n": 1265
+  },
+  "DELL": {
+   "fvg_fill20": 68.6,
+   "n": 370
+  },
+  "DIA": {
+   "fvg_fill20": 66.2,
+   "n": 1451
+  },
+  "GE": {
+   "fvg_fill20": 65.0,
+   "n": 1170
+  },
+  "GEV": {
+   "fvg_fill20": 68.6,
+   "n": 102
+  },
+  "GOOG": {
+   "fvg_fill20": 69.5,
+   "n": 665
+  },
+  "GOOGL": {
+   "fvg_fill20": 66.1,
+   "n": 1174
+  },
+  "GS": {
+   "fvg_fill20": 65.4,
+   "n": 1273
+  },
+  "HD": {
+   "fvg_fill20": 66.6,
+   "n": 1160
+  },
+  "INTC": {
+   "fvg_fill20": 66.5,
+   "n": 1233
+  },
+  "IREN": {
+   "fvg_fill20": 59.5,
+   "n": 195
+  },
+  "IWM": {
+   "fvg_fill20": 68.3,
+   "n": 1258
+  },
+  "JNJ": {
+   "fvg_fill20": 69.4,
+   "n": 1044
+  },
+  "JPM": {
+   "fvg_fill20": 65.8,
+   "n": 1223
+  },
+  "KLAC": {
+   "fvg_fill20": 69.2,
+   "n": 1214
+  },
+  "KO": {
+   "fvg_fill20": 67.9,
+   "n": 977
+  },
+  "LIN": {
+   "fvg_fill20": 67.5,
+   "n": 406
+  },
+  "LLY": {
+   "fvg_fill20": 65.3,
+   "n": 1115
+  },
+  "LRCX": {
+   "fvg_fill20": 68.5,
+   "n": 1299
+  },
+  "MA": {
+   "fvg_fill20": 70.3,
+   "n": 868
+  },
+  "META": {
+   "fvg_fill20": 66.5,
+   "n": 680
+  },
+  "MRK": {
+   "fvg_fill20": 65.0,
+   "n": 1071
+  },
+  "MS": {
+   "fvg_fill20": 68.4,
+   "n": 1286
+  },
+  "MSFT": {
+   "fvg_fill20": 68.6,
+   "n": 1186
+  },
+  "MU": {
+   "fvg_fill20": 67.9,
+   "n": 1408
+  },
+  "NBIS": {
+   "fvg_fill20": 64.3,
+   "n": 602
+  },
+  "NFLX": {
+   "fvg_fill20": 61.8,
+   "n": 1022
+  },
+  "NVDA": {
+   "fvg_fill20": 64.2,
+   "n": 1313
+  },
+  "OKLO": {
+   "fvg_fill20": 73.0,
+   "n": 200
+  },
+  "ORCL": {
+   "fvg_fill20": 65.0,
+   "n": 1082
+  },
+  "PANW": {
+   "fvg_fill20": 64.6,
+   "n": 588
+  },
+  "PG": {
+   "fvg_fill20": 66.5,
+   "n": 949
+  },
+  "PLTR": {
+   "fvg_fill20": 64.8,
+   "n": 273
+  },
+  "PM": {
+   "fvg_fill20": 65.1,
+   "n": 760
+  },
+  "QQQ": {
+   "fvg_fill20": 66.3,
+   "n": 1391
+  },
+  "RTX": {
+   "fvg_fill20": 69.0,
+   "n": 1150
+  },
+  "SMCI": {
+   "fvg_fill20": 65.8,
+   "n": 786
+  },
+  "SNDK": {
+   "fvg_fill20": 51.9,
+   "n": 77
+  },
+  "SPY": {
+   "fvg_fill20": 68.3,
+   "n": 1432
+  },
+  "TSLA": {
+   "fvg_fill20": 62.8,
+   "n": 829
+  },
+  "TSM": {
+   "fvg_fill20": 70.3,
+   "n": 1763
+  },
+  "TXN": {
+   "fvg_fill20": 71.2,
+   "n": 1159
+  },
+  "UNH": {
+   "fvg_fill20": 68.3,
+   "n": 1101
+  },
+  "V": {
+   "fvg_fill20": 69.1,
+   "n": 760
+  },
+  "VRT": {
+   "fvg_fill20": 66.0,
+   "n": 326
+  },
+  "WFC": {
+   "fvg_fill20": 69.5,
+   "n": 1133
+  },
+  "WMT": {
+   "fvg_fill20": 68.3,
+   "n": 1025
+  },
+  "XLB": {
+   "fvg_fill20": 71.6,
+   "n": 1499
+  },
+  "XLC": {
+   "fvg_fill20": 69.2,
+   "n": 445
+  },
+  "XLE": {
+   "fvg_fill20": 71.5,
+   "n": 1440
+  },
+  "XLF": {
+   "fvg_fill20": 67.9,
+   "n": 1350
+  },
+  "XLI": {
+   "fvg_fill20": 69.7,
+   "n": 1480
+  },
+  "XLK": {
+   "fvg_fill20": 68.1,
+   "n": 1480
+  },
+  "XLP": {
+   "fvg_fill20": 68.5,
+   "n": 1069
+  },
+  "XLRE": {
+   "fvg_fill20": 68.8,
+   "n": 491
+  },
+  "XLU": {
+   "fvg_fill20": 70.0,
+   "n": 984
+  },
+  "XLV": {
+   "fvg_fill20": 69.3,
+   "n": 1303
+  },
+  "XLY": {
+   "fvg_fill20": 70.7,
+   "n": 1547
+  },
+  "XOM": {
+   "fvg_fill20": 69.7,
+   "n": 1175
+  }
+ },
+ "notes": "Daily bars, 1999 onward where available. 2R trades: entry at the zone edge on first touch, stop just beyond the zone, target twice the risk, 30-day limit; a random 2R trade with the same stop size from random days is the baseline (with 2R targets, a coin flip wins about a third of the time)."
+}
