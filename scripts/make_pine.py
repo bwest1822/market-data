@@ -65,7 +65,7 @@ for d in tk:
     o = opt.get(t, {})
     rows.append(f'    "{t}" => [{num(elo)}, {num(ehi)}, {num(stop)}, {num(t1)}, {num(t2)}, {num(trig)}, {num(d.get("bull_line"))}, '
                 f'{num(d.get("bear_line"))}, {num(res[0])}, {num(res[1])}, {num(sup[0])}, {num(sup[1])}, '
-                f'{num(o.get("call_wall"))}, {num(o.get("put_wall"))}, {num(o.get("em_hi"))}, {num(o.get("em_lo"))}, '
+                f'{num(o.get("call_wall"))}, {num(o.get("put_wall"))}, {num(o.get("em_hi"))}, {num(o.get("em_lo"))}, {num((o.get("gex") or {}).get("king_node"))}, '
                 f'{"true" if side == "short" else "false"}, {s(action)}, {s(why)}, {s(o.get("note"))}]')
 
 rd = mk.get('regime_detail') or {}
@@ -74,7 +74,7 @@ ai = mk.get('ai') or {}
 aitxt = f"AI basket: {ai.get('state', '')} {ai.get('score', '')}/7"
 gen = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
 asof = mk.get('asof', '')
-NA = ', '.join(['float(na)'] * 16)
+NA = ', '.join(['float(na)'] * 17)
 
 print(f'''//@version=6
 // Market Desk levels for Braxton. Generated {gen} from the desk's {asof} close.
@@ -122,8 +122,8 @@ trend    = trendOf(close, d_sma200, d_sma50, d_sma50_10)
 mktTrend = trendOf(spy_c, spy_200, spy_50, spy_50_10)
 
 // ---------- desk levels, baked per ticker ----------
-// [entry_lo, entry_hi, stop, t1, t2, trigger, bull, bear, res1, res2, sup1, sup2, call_wall, put_wall, em_hi, em_lo, is_short, call, why, opt_note]
-[eLo, eHi, stp, tg1, tg2, trig, bull, bear, res1, res2, sup1, sup2, cWall, pWall, emHi, emLo, isShort, deskCall, deskWhy, optNote] = switch syminfo.ticker
+// [entry_lo, entry_hi, stop, t1, t2, trigger, bull, bear, res1, res2, sup1, sup2, call_wall, put_wall, em_hi, em_lo, king_node, is_short, call, why, opt_note]
+[eLo, eHi, stp, tg1, tg2, trig, bull, bear, res1, res2, sup1, sup2, cWall, pWall, emHi, emLo, kNode, isShort, deskCall, deskWhy, optNote] = switch syminfo.ticker
 {chr(10).join(rows)}
     => [{NA}, false, "", "", ""]
 
@@ -197,6 +197,7 @@ if barstate.islast
         lvl(pdc + d_atr, "ATR move up", cMA, "dot")
         lvl(pdc - d_atr, "ATR move down", cMA, "dot")
     if showOpt
+        lvl(kNode, "King node (GEX)", cOpt, "solid")
         lvl(cWall, "Call wall (OI)", cOpt, "dash")
         lvl(pWall, "Put wall (OI)", cOpt, "dash")
         lvl(emHi, "Options exp. move up", cOpt, "dot")
@@ -246,6 +247,7 @@ fire(crossedUp(d_sma200), "reclaimed the 200-day " + str.tostring(d_sma200, form
 fire(crossedDn(d_sma200), "lost the 200-day " + str.tostring(d_sma200, format.mintick))
 fire(crossedUp(pdh), "above the prior-day high " + str.tostring(pdh, format.mintick))
 fire(crossedDn(pdl), "below the prior-day low " + str.tostring(pdl, format.mintick))
+fire(crossedUp(kNode) or crossedDn(kNode), "crossed the king node " + str.tostring(kNode, format.mintick))
 fire(crossedUp(cWall), "through the call wall " + str.tostring(cWall, format.mintick))
 fire(crossedDn(pWall), "through the put wall " + str.tostring(pWall, format.mintick))
 ''')

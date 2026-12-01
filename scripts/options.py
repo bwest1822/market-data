@@ -72,7 +72,7 @@ def analyze(t):
     swing_c = [(e, d) for e, d in days if 21 <= d <= 75]
     swing = min(swing_c, key=lambda x: abs(x[1] - 35))[0] if swing_c else None
     out = dict(spot=spot, quote_time=q.get('trade_date'), expiries={})
-    walls_c, walls_p = {}, {}
+    walls_c, walls_p, gex = {}, {}, {}
     for label, e in (('near', near), ('swing', swing)):
         if not e or e in [x.get('exp') for x in out['expiries'].values()]:
             continue
@@ -93,6 +93,10 @@ def analyze(t):
         for o in opts:
             w = walls_c if o['option_type'] == 'call' else walls_p
             w[o['strike']] = w.get(o['strike'], 0) + (o.get('open_interest') or 0)
+            gm = (o.get('greeks') or {}).get('gamma') or 0
+            # dealer gamma exposure in $ per 1% move, using the usual convention: dealers long calls / short puts
+            g = gm * (o.get('open_interest') or 0) * 100 * spot * spot * 0.01 * (1 if o['option_type'] == 'call' else -1)
+            gex[o['strike']] = gex.get(o['strike'], 0) + g
         refs = {}
         for kind in ('call', 'put'):
             for tgt in (0.55, 0.35):
@@ -106,6 +110,19 @@ def analyze(t):
                                       pc_oi=round(poi / coi, 2) if coi else None, pc_vol=round(pv / cv, 2) if cv else None, refs=refs)
     up = {k: v for k, v in walls_c.items() if k > spot}
     dn = {k: v for k, v in walls_p.items() if k < spot}
+    if gex:
+        ks = sorted(gex)
+        king = max(ks, key=lambda k: abs(gex[k]))
+        top = sorted(ks, key=lambda k: -abs(gex[k]))[:5]
+        cum, flip = 0.0, None
+        for a_, b_ in zip(ks, ks[1:]):
+            cum += gex[a_]
+            if flip is None and cum < 0 <= cum + gex[b_]:
+                flip = b_
+        out['gex'] = dict(king_node=king, king_sign='positive (pinning)' if gex[king] > 0 else 'negative (accelerant)',
+                          nodes=[dict(strike=k, gex_musd=round(gex[k] / 1e6, 2)) for k in top],
+                          total_musd=round(sum(gex.values()) / 1e6, 2), zero_gamma=flip,
+                          note='from the near and swing expiries only; dealer positioning is an assumption')
     out['call_wall'] = max(up, key=up.get) if up else None
     out['put_wall'] = max(dn, key=dn.get) if dn else None
     sw = out['expiries'].get('swing') or out['expiries'].get('near') or {}
@@ -113,7 +130,7 @@ def analyze(t):
         out['em_hi'] = round(spot + sw['exp_move'], 2); out['em_lo'] = round(spot - sw['exp_move'], 2)
     nr = out['expiries'].get('near') or {}
     out['note'] = (f"IV {sw.get('atm_iv')}% · exp. move ±{sw.get('exp_move_pct')}% by {sw.get('exp')} · "
-                   f"call wall {out['call_wall']} · put wall {out['put_wall']} · P/C OI {nr.get('pc_oi')}")
+                   f"call wall {out['call_wall']} · put wall {out['put_wall']} · king node {(out.get('gex') or {}).get('king_node')} · P/C OI {nr.get('pc_oi')}")
     return out
 
 
