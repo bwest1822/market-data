@@ -11,6 +11,8 @@ Design:
 """
 import json, sys, datetime as dt
 HOLDINGS = {"IREN", "NBIS", "NVDA", "OKLO", "GOOG", "ORCL"}
+SHARE = '--share' in sys.argv  # group version: no holdings flags, no options data (Tradier data is licensed to Braxton only)
+sys.argv = [a for a in sys.argv if a != '--share']
 
 tk = json.load(open(sys.argv[1]))
 mk = json.load(open(sys.argv[2]))
@@ -53,8 +55,8 @@ for d in tk:
     action = st.get('action') or ''
     if p:
         action = f"{action} · {p.get('setup', '')} ({p.get('status', '')})"
-    hold = 'true' if t in HOLDINGS else 'false'
-    o = opt.get(t, {})
+    hold = 'true' if (t in HOLDINGS and not SHARE) else 'false'
+    o = {} if SHARE else opt.get(t, {})
     rows.append(f'    "{t}" => [{num(elo)}, {num(ehi)}, {num(stop)}, {num(t1)}, {num(t2)}, {num(trig)}, {num(d.get("bull_line"))}, '
                 f'{num(d.get("bear_line"))}, {num(o.get("call_wall"))}, {num(o.get("put_wall"))}, {num(o.get("em_hi"))}, {num(o.get("em_lo"))}, '
                 f'{num((o.get("gex") or {}).get("king_node"))}, {"true" if side == "short" else "false"}, {hold}, {s(action, 80)}, {s(st.get("why"))}, {s(o.get("note"), 120)}]')
@@ -637,6 +639,8 @@ fire(xUp(d200) or xDn(d200), "crossed the 200-day " + str.tostring(d200, format.
 fire(xUp(king) or xDn(king), "crossed the king node " + str.tostring(king, format.mintick))
 '''
 
+if SHARE:
+    TEMPLATE = TEMPLATE.replace('indicator("Desk Pro"', 'indicator("Desk Pro (group)"')
 out = (TEMPLATE.replace('__GEN__', gen).replace('__ASOF__', asof).replace('__ROWS__', '\n'.join(rows))
        .replace('__NA__', NA).replace('__QUALITY__', quality).replace('__ACTION__', action))
 print(out)
