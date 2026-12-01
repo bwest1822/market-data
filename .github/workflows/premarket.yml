@@ -20,9 +20,12 @@ jobs:
         env: {TIINGO_TOKEN: '${{ secrets.TIINGO_TOKEN }}'}
         run: python scripts/premarket.py
       - name: Options (Tradier; skipped until the TRADIER_TOKEN secret exists)
+        continue-on-error: true   # an options hiccup must never block the price snapshot
         env: {TRADIER_TOKEN: '${{ secrets.TRADIER_TOKEN }}', TRADIER_BASE: '${{ vars.TRADIER_BASE }}'}
         run: python scripts/options.py
       - name: Commit
         run: |
           git config user.name "market-data-bot"; git config user.email "actions@users.noreply.github.com"
-          git add data/premarket.json data/options.json data/iv_history.csv 2>/dev/null; git add data/premarket.json && (git diff --cached --quiet || (git commit -m "pre-market snapshot $(date -u +%FT%H:%MZ)" && git pull --rebase -q && git push))
+          git add data/premarket.json
+          for f in data/options.json data/iv_history.csv; do if [ -f "$f" ]; then git add "$f"; fi; done
+          git diff --cached --quiet || (git commit -m "pre-market snapshot $(date -u +%FT%H:%MZ)" && git pull --rebase -q && git push)
