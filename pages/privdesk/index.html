@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Braxton Trade Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a trader's private desk sheet, calm and exact, read on a phone between candles.
+   IDEA: the desk's daily run sheet, the situation called first, then the levels that decide it.
+   PICTURE: the market light slab and the situation cards; each holding is a card with its call in big type.
+   COLOUR and TYPE: night ink #0f1419 with chart green/red, one warm yellow slab for the market light; Manrope throughout.
+   LAYOUT: one column on phones, two on wide screens; sticky tab row; numbers right-aligned in tabular figures. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1419);--card:light-dark(#f5f6f8,#161c23);--ink:light-dark(#101418,#e8ecf1);--mute:light-dark(#5b6574,#8b96a6);
+--line:light-dark(#e2e5ea,#252d37);--up:#14965a;--dn:#d0342c;--gold:#b8860b;--blue:#2f7ff5;--slab:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+header{padding:18px max(4vw,14px) 8px}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.08;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--mute);font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:6px max(4vw,14px)}
+nav a{flex:none;color:var(--mute);text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:10px;min-height:44px;display:flex;align-items:center}
+nav a.on{color:var(--ink);background:var(--card)}
+main{padding:12px max(4vw,14px) 60px;max-width:1240px;margin:0 auto}
+section{display:none}section.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.slab{background:var(--slab);color:#101418;border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.slab b{font-size:clamp(22px,4.5vw,30px);display:block;line-height:1.15}
+.row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
+.tick{font-weight:800;font-size:20px}.px{font-weight:700}
+.up{color:var(--up)}.dn{color:var(--dn)}.gold{color:var(--gold)}.blue{color:var(--blue)}.gray{color:var(--mute)}
+.badge{display:inline-block;font-weight:800;font-size:13px;padding:3px 9px;border-radius:999px;color:#fff}
+.b-up{background:var(--up)}.b-dn{background:var(--dn)}.b-gold{background:var(--gold)}.b-blue{background:var(--blue)}.b-gray{background:#6b7585}
+.sit{font-size:20px;font-weight:800;margin:8px 0 2px;line-height:1.2}
+.k{color:var(--mute);font-size:13px;font-weight:700;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{font-size:13px;font-weight:700;padding:3px 8px;border-radius:8px;border:1px solid var(--line);white-space:nowrap}
+.chip.a{border-color:color-mix(in srgb,var(--dn) 60%,transparent)}.chip.b{border-color:color-mix(in srgb,var(--up) 60%,transparent)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-size:13px}td.n{text-align:right;white-space:nowrap}
+ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
+form{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:8px 0}
+label{font-size:13px;color:var(--mute);font-weight:700;display:grid;gap:3px}
+input,select,textarea{font:16px Manrope,system-ui,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+textarea{grid-column:1/-1;min-height:64px}
+button{font:700 15px Manrope,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible,nav a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.note{color:var(--mute);font-size:13px;margin-top:10px}
+.big{font-size:clamp(26px,6vw,40px);font-weight:800;line-height:1.1}
+h2{font-size:20px;margin:18px 0 8px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .2s}.card:hover{border-color:var(--mute)}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header><h1>Trade Desk</h1><div class="sub" id="stamp">Loading the latest run…</div></header>
+<nav id="nav"><a href="#today">Today</a><a href="#holdings">Holdings</a><a href="#setups">Setups</a><a href="#week">Week</a><a href="#journal">Journal</a><a href="#positions">Positions &amp; risk</a></nav>
+<main>
+<section id="today"></section>
+<section id="holdings"></section>
+<section id="setups"></section>
+<section id="week"></section>
+<section id="journal">
+  <div id="review"></div>
+  <h2>Log a trade</h2>
+  <form id="jf">
+    <label>Date<input name="date" type="date" required></label>
+    <label>Ticker<input name="ticker" required maxlength="8" autocapitalize="characters"></label>
+    <label>Type<select name="kind"><option>Stock</option><option>Call</option><option>Put</option><option>Paper</option></select></label>
+    <label>Side<select name="side"><option>Long</option><option>Short</option></select></label>
+    <label>Setup<input name="setup" list="setups-l" placeholder="e.g. 55-day breakout"></label>
+    <label>Entry<input name="entry" type="number" step="any" required></label>
+    <label>Stop<input name="stop" type="number" step="any"></label>
+    <label>Target<input name="target" type="number" step="any"></label>
+    <label>Size (shares/contracts)<input name="size" type="number" step="any"></label>
+    <label>Exit (when closed)<input name="exit" type="number" step="any"></label>
+    <label>Exit date<input name="exitDate" type="date"></label>
+    <label>Followed the plan?<select name="rules"><option value="">–</option><option>Yes</option><option>No</option></select></label>
+    <textarea name="notes" placeholder="Why I took it, what the desk said, how I felt"></textarea>
+    <div><button type="submit">Save trade</button> <button type="button" class="ghost" id="jclear">Clear</button></div>
+  </form>
+  <datalist id="setups-l"><option>55-day breakout</option><option>Squeeze breakout</option><option>RSI2 pullback</option><option>3-day selloff</option><option>Capitulation bounce</option><option>Sweep → CHoCH → FVG</option><option>Discretionary</option></datalist>
+  <div id="jstatus" class="note"></div>
+  <h2>Trades</h2><div id="jlist" class="note">Your trades appear here once saved.</div>
+</section>
+<section id="positions">
+  <div id="risk"></div>
+  <h2>My positions</h2>
+  <p class="note">Private to you. The hourly run reads these to work out P&amp;L, exposure and dollars at risk to support.</p>
+  <form id="pf">
+    <label>Ticker<input name="ticker" required maxlength="8" autocapitalize="characters"></label>
+    <label>Shares<input name="shares" type="number" step="any" required></label>
+    <label>Average cost<input name="cost" type="number" step="any" required></label>
+    <div><button type="submit">Save position</button></div>
+  </form>
+  <div id="plist"></div>
+  <h2>Account &amp; sizing</h2>
+  <form id="af">
+    <label>Account size ($)<input name="account" type="number" step="any"></label>
+    <label>Risk per trade (%)<input name="riskPct" type="number" step="0.1" value="1"></label>
+    <div><button type="submit">Save</button></div>
+  </form>
+  <div class="card"><b>Position size calculator</b>
+    <form id="cf"><label>Entry<input name="e" type="number" step="any"></label><label>Stop<input name="s" type="number" step="any"></label><label>Option premium (optional)<input name="p" type="number" step="any"></label></form>
+    <div id="calc" class="note">Enter an entry and a stop.</div></div>
+</section>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=(v,d=2)=>v==null||isNaN(v)?'–':Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=v=>v==null?'–':(v>0?'+':'')+num(v,2)+'%';
+const cls=v=>v>0?'up':v<0?'dn':'gray';
+const tone={up:'b-up',dn:'b-dn',gold:'b-gold',blue:'b-blue',gray:'b-gray'};
+let D=null,W=null,RV=null,acct={account:null,riskPct:1};
+const views=['today','holdings','setups','week','journal','positions'];
+function route(){const h=(location.hash||'#today').slice(1);const v=views.includes(h)?h:'today';
+  for(const s of views){document.getElementById(s).classList.toggle('on',s===v)}
+  for(const a of document.querySelectorAll('nav a'))a.classList.toggle('on',a.getAttribute('href')==='#'+v)}
+addEventListener('hashchange',route);route();
+async function getJSON(p){try{const r=await fetch(p,{cache:'no-store'});return r.ok?await r.json():null}catch(e){return null}}
+function ct(iso){if(!iso)return'';const d=new Date(iso);return d.toLocaleString('en-US',{timeZone:'America/Chicago',weekday:'short',hour:'numeric',minute:'2-digit'})+' CT'}
+
+function renderToday(){const m=D.market,dk=D.desk;const q=(dk.quality||'').toLowerCase();
+  const light={green:'Normal size allowed',yellow:'Half size, quick profits',red:'No new swing trades: watch only'}[q]||'';
+  $('#today').innerHTML=`<div class="slab"><div style="font-size:13px;font-weight:800">MARKET LIGHT · ${esc(dk.quality)}</div><b>${esc(dk.action)}</b><div>${esc(light)}</div></div>
+  <div class="grid"><div class="card"><div class="k" style="margin-top:0">Indexes</div><table><tbody>${m.indexes.map(i=>`<tr><td><b>${esc(i.t)}</b></td><td class="n">${num(i.px)}</td><td class="n ${cls(i.chg)}">${pct(i.chg)}</td></tr>`).join('')}</tbody></table>
+   <div class="k">Mood</div><div>${esc(m.risk)} · leading ${m.sectors_lead.map(s=>esc(s.t)+' '+pct(s.chg)).join(', ')} · lagging ${m.sectors_lag.map(s=>esc(s.t)+' '+pct(s.chg)).join(', ')}</div>
+   <div class="k">AI trade</div><div>Basket ${pct(m.ai_avg)} today · monitor ${esc(m.ai_state)} ${esc(m.ai_score)}/7</div></div>
+  <div class="card"><div class="k" style="margin-top:0">SPY structure</div><div class="sit ${m.spy.structure==='bullish'?'up':'dn'}">${esc(m.spy.structure)} · ${esc(m.spy.zone)}</div>
+   <div class="chips"><span class="chip a">Flip up ${num(m.spy.flip_up)}</span><span class="chip">200-day ${num(m.spy.ma200)}</span><span class="chip b">Flip down ${num(m.spy.flip_down)}</span></div>
+   <div class="k">Structure turns bullish</div><div>On a close above ${num(m.spy.invalidation)}. Next draw ${num(m.spy.draw)}.</div>
+   <div class="k">Options</div><div>${esc(D.options_read)}</div></div>
+  <div class="card"><div class="k" style="margin-top:0">Levels to watch</div><ul>${(m.watch||[]).map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>
+  <div class="card"><div class="k" style="margin-top:0">Game plan</div><ul>${(m.plan||[]).map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div></div>
+  <p class="note">${esc(dk.headline)}</p>`}
+
+function renderHoldings(){$('#holdings').innerHTML=`<div class="grid">${D.holdings.map(h=>{const p=h.position;
+  return `<div class="card"><div class="row"><span class="tick">${esc(h.t)}</span><span class="px">${num(h.px)}</span><span class="${cls(h.chg)}">${pct(h.chg)}</span><span class="badge ${tone[h.tone]||'b-gray'}">${esc(h.structure)} · ${esc(h.zone)}</span></div>
+  <div class="sit">${esc(h.situation)}</div><div>${esc(h.means)}</div>
+  <div class="k">Watch next</div><div>${esc(h.watch)}</div>
+  ${h.tip?`<div class="k">Tip</div><div class="gray">${esc(h.tip)}</div>`:''}
+  <div class="k">Levels</div><div class="chips">${h.above.map(x=>`<span class="chip a">▲ ${num(x)}</span>`).join('')}${h.below.map(x=>`<span class="chip b">▼ ${num(x)}</span>`).join('')}</div>
+  <div class="k">Averages</div><div class="gray">20d ${num(h.ma20)} · 50d ${num(h.ma50)} · 200d ${num(h.ma200)}</div>
+  ${p?`<div class="k">My position</div><div>${num(p.shares,0)} sh @ ${num(p.cost)} · <b class="${cls(p.pnl)}">${p.pnl==null?'':(p.pnl>0?'+$':'-$')+num(Math.abs(p.pnl))} (${pct(p.pnl_pct)})</b> · ${num(p.weight,0)}% of holdings${p.support?` · $${num(p.risk_to_support,0)} to support ${num(p.support)}`:''}</div>`:''}
+  <div class="k">Options</div><div class="gray">${esc(h.options||'—')}${h.hedge&&h.hedge.protective_put?` · Protection: ${esc(h.hedge.protective_put.exp)} ${esc(h.hedge.protective_put.strike)} put ≈ ${num(h.hedge.protective_put.cost_pct_of_stock)}% of price`:''}</div></div>`}).join('')}</div>`}
+
+function renderSetups(){$('#setups').innerHTML=`<div class="grid">${D.setups.map(s=>`<div class="card"><div class="row"><span class="tick">${esc(s.t)}</span><span class="px">${num(s.px)}</span><span class="badge ${s.side==='short'?'b-dn':'b-up'}">${esc(s.action)}</span><span class="gray">${esc(s.where||'')}</span></div>
+  <div class="chips" style="margin-top:8px"><span class="chip">Entry ${num(s.entry[0])}–${num(s.entry[1])}</span><span class="chip a">Stop ${num(s.stop)}</span><span class="chip b">T1 ${num(s.t1)}</span>${s.t2?`<span class="chip b">T2 ${num(s.t2)}</span>`:''}</div>
+  <div class="k">Why</div><div>${esc(s.why)}</div><div class="k">Options</div><div class="gray">${esc(s.options||'—')}</div></div>`).join('')}</div>
+  <p class="note">The desk only acts on these when the market light allows it. Research only, not advice.</p>`}
+
+function renderWeek(){if(!W){$('#week').innerHTML='<div class="card"><b>The weekly game plan arrives Sunday evening.</b><div class="note">It lists the week\'s economic events, earnings for your holdings and the setups, the levels that matter and the plan.</div></div>';return}
+  $('#week').innerHTML=`<div class="slab"><div style="font-size:13px;font-weight:800">WEEK OF ${esc(W.week_of)}</div><b>${esc(W.headline)}</b></div>
+  <div class="grid"><div class="card"><div class="k" style="margin-top:0">Calendar</div><table class="stack"><thead><tr><th>Day</th><th>Event</th><th>Why it matters</th></tr></thead><tbody>${(W.events||[]).map(e=>`<tr><td>${esc(e.day)}</td><td><b>${esc(e.event)}</b></td><td>${esc(e.why)}</td></tr>`).join('')}</tbody></table></div>
+  <div class="card"><div class="k" style="margin-top:0">Earnings</div><ul>${(W.earnings||[]).map(e=>`<li><b>${esc(e.t)}</b> ${esc(e.date)} ${esc(e.note||'')}</li>`).join('')||'<li>None for your names this week.</li>'}</ul>
+  <div class="k">Key levels</div><ul>${(W.levels||[]).map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>
+  <div class="card"><div class="k" style="margin-top:0">Plan</div><ul>${(W.plan||[]).map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>
+  <div class="card"><div class="k" style="margin-top:0">Holdings this week</div><ul>${(W.holdings||[]).map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div></div>`}
+
+function renderRisk(){const r=D&&D.risk;if(!r){$('#risk').innerHTML='<div class="card"><b>Add your positions below</b><div class="note">Then the next hourly run shows P&amp;L, how concentrated you are, and dollars at risk if each holding drops to its support.</div></div>';return}
+  $('#risk').innerHTML=`<div class="grid"><div class="card"><div class="k" style="margin-top:0">Holdings value</div><div class="big">$${num(r.total,0)}</div>
+  <div class="k">At risk if each drops to its nearest support</div><div class="big dn">$${num(r.at_risk_to_support,0)} <span style="font-size:18px">(${num(r.at_risk_pct,1)}%)</span></div></div>
+  <div class="card"><div class="k" style="margin-top:0">AI-trade share</div><div class="big">${num(r.ai_share,0)}%</div><ul>${(r.notes||[]).map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div></div>`}
+
+function calc(){const f=$('#cf'),e=+f.e.value,s=+f.s.value,p=+f.p.value;const a=+acct.account,rp=+acct.riskPct||1;
+  if(!e||!s||e===s){$('#calc').textContent='Enter an entry and a stop.';return}
+  const budget=a?a*rp/100:null,per=Math.abs(e-s);
+  let t=`Risk per share $${num(per)}.`;if(budget){t+=` At ${rp}% of $${num(a,0)} you can risk $${num(budget,0)}: about ${Math.floor(budget/per)} shares ($${num(Math.floor(budget/per)*e,0)}).`}
+  else t+=' Save your account size above to get a share count.';
+  if(p&&budget){const c=Math.floor(budget/(p*100));t+=` Options: one contract costs $${num(p*100,0)}, the whole premium is the risk, so ${c>0?c+' contract'+(c>1?'s':'')+' fits':'not even one contract fits this risk budget'}.`}
+  $('#calc').textContent=t}
+$('#cf').addEventListener('input',calc);
+
+function render(){if(!D)return;$('#stamp').textContent=`Updated ${ct(D.generated)} · prices ${D.live?'live (IEX) as of '+ct(D.prices_as_of):'from the last close'} · research only, not advice`;
+  renderToday();renderHoldings();renderSetups();renderWeek();renderRisk()}
+
+function renderReview(){if(!RV){$('#review').innerHTML='';return}
+  $('#review').innerHTML=`<div class="slab"><div style="font-size:13px;font-weight:800">FRIDAY REVIEW · ${esc(RV.week_of)}</div><b>${esc(RV.headline)}</b></div>
+  <div class="card"><ul>${(RV.points||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`}
+
+(async()=>{[D,W,RV]=await Promise.all([getJSON('data/desk.json'),getJSON('data/week.json'),getJSON('data/review.json')]);
+  if(!D){$('#stamp').textContent='The first hourly run has not published data yet.'}render();renderReview()})();
+
+// ---------- private data: journal, positions, account ----------
+(async()=>{const db=(typeof claude!=='undefined'&&claude.use)?await claude.use('db'):null;
+  if(!db){for(const id of ['jstatus']){$('#'+id).textContent='Saving needs you signed in on this page.'};return}
+  const jf=$('#jf');jf.date.valueAsDate=new Date();
+  const R=t=>{const e=+t.entry,s=+t.stop,x=+t.exit;if(!e||!s||!x)return null;const risk=Math.abs(e-s);if(!risk)return null;return (t.side==='Short'?e-x:x-e)/risk};
+  db.collection('journal').orderBy('date','desc').limit(300).onSnapshot(snap=>{
+    if(snap.empty){$('#jlist').textContent='No trades yet. Log your first one above; the Friday review grades them.';return}
+    const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
+    const closed=rows.filter(t=>R(t)!=null),rs=closed.map(R),wins=rs.filter(x=>x>0);
+    $('#jlist').innerHTML=`<div class="note">${closed.length} closed · win rate ${closed.length?Math.round(100*wins.length/closed.length):0}% · average ${rs.length?num(rs.reduce((a,b)=>a+b,0)/rs.length,2):'–'}R · total ${num(rs.reduce((a,b)=>a+b,0),1)}R</div>
+    <table class="stack"><thead><tr><th>Date</th><th>Ticker</th><th>Type</th><th>Setup</th><th>Entry</th><th>Stop</th><th>Exit</th><th>R</th><th></th></tr></thead><tbody>${rows.map(t=>{const r=R(t);
+      return `<tr><td>${esc(t.date)}</td><td><b>${esc(t.ticker)}</b> ${esc(t.side||'')}</td><td>${esc(t.kind)}</td><td>${esc(t.setup||'')}</td><td class="n">${num(t.entry)}</td><td class="n">${num(t.stop)}</td><td class="n">${t.exit?num(t.exit):'open'}</td><td class="n ${cls(r)}">${r==null?'':num(r,2)+'R'}</td><td><button class="ghost" data-del="${esc(t.id)}">Delete</button></td></tr>`}).join('')}</tbody></table>`},
+    e=>{$('#jlist').textContent='Could not load trades ('+e.code+').'});
+  $('#jlist').addEventListener('click',async ev=>{const id=ev.target.dataset&&ev.target.dataset.del;if(!id)return;
+    if(ev.target.dataset.confirm!=='1'){ev.target.dataset.confirm='1';ev.target.textContent='Tap again';return}
+    try{await db.collection('journal').doc(id).delete()}catch(e){$('#jstatus').textContent='Delete failed ('+e.code+').'}});
+  jf.addEventListener('submit',async ev=>{ev.preventDefault();const o=Object.fromEntries(new FormData(jf));o.ticker=o.ticker.toUpperCase().trim();
+    for(const k of ['entry','stop','target','size','exit'])o[k]=o[k]===''?null:+o[k];o.saved=new Date().toISOString();
+    try{await db.collection('journal').add(o);$('#jstatus').textContent=`Saved ${o.ticker}.`;jf.reset();jf.date.valueAsDate=new Date()}catch(e){$('#jstatus').textContent='Save failed ('+e.code+').'}});
+  $('#jclear').addEventListener('click',()=>{jf.reset();jf.date.valueAsDate=new Date()});
+
+  db.collection('positions').onSnapshot(snap=>{const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
+    $('#plist').innerHTML=rows.length?`<table><thead><tr><th>Ticker</th><th>Shares</th><th>Avg cost</th><th></th></tr></thead><tbody>${rows.map(p=>`<tr><td><b>${esc(p.id)}</b></td><td class="n">${num(p.shares,2)}</td><td class="n">${num(p.cost)}</td><td><button class="ghost" data-pdel="${esc(p.id)}">Remove</button></td></tr>`).join('')}</tbody></table>`:'<div class="note">No positions saved yet.</div>'},
+    e=>{$('#plist').textContent='Could not load positions ('+e.code+').'});
+  $('#plist').addEventListener('click',async ev=>{const id=ev.target.dataset&&ev.target.dataset.pdel;if(id){try{await db.collection('positions').doc(id).delete()}catch(e){}}});
+  const pf=$('#pf');pf.addEventListener('submit',async ev=>{ev.preventDefault();const t=pf.ticker.value.toUpperCase().trim();
+    try{await db.collection('positions').doc(t).set({shares:+pf.shares.value,cost:+pf.cost.value,updated:new Date().toISOString()});pf.reset()}catch(e){alertBox('Save failed ('+e.code+').')}});
+  function alertBox(m){$('#plist').insertAdjacentHTML('beforebegin',`<div class="note">${esc(m)}</div>`)}
+  db.doc('settings/account').onSnapshot(s=>{if(s.exists){acct={...acct,...s.data()};const af=$('#af');af.account.value=acct.account??'';af.riskPct.value=acct.riskPct??1;calc()}});
+  $('#af').addEventListener('submit',async ev=>{ev.preventDefault();const af=$('#af');const v={account:af.account.value===''?null:+af.account.value,riskPct:+af.riskPct.value||1};
+    try{await db.doc('settings/account').set(v);acct=v;calc()}catch(e){alertBox('Save failed ('+e.code+').')}});
+})();
+}
+</script></body></html>
