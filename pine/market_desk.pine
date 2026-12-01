@@ -1,5 +1,5 @@
 //@version=6
-// Market Desk levels for Braxton. Generated 2026-12-01 16:36 UTC from the desk's 2026-11-30 close.
+// Market Desk levels for Braxton. Generated 2026-12-01 16:43 UTC from the desk's 2026-11-30 close.
 // Live levels (averages, pivots, ranges, ATR move, trend, RSI) update by themselves.
 // Desk levels (plan zone, stop, targets, bull/bear lines, support/resistance, options walls) are baked in:
 // paste the newest version from the repo (pine/market_desk.pine) when the desk says levels changed.
@@ -16,6 +16,7 @@ showDesk  = input.bool(true,  "Plan zone, stop and targets", group = grpB)
 showLines = input.bool(true,  "Bull / bear lines and support / resistance", group = grpB)
 showOpt   = input.bool(true,  "Options walls and expected move", group = grpB)
 showTable = input.bool(true,  "Notes table", group = grpB)
+lblSize   = input.string("Normal", "Label / table text size", options = ["Small", "Normal", "Large"], group = grpB)
 tblPos    = input.string("Top right", "Table position", options = ["Top right", "Bottom right", "Top left", "Bottom left"], group = grpB)
 
 // ---------- live daily levels (work on any chart timeframe) ----------
@@ -123,6 +124,7 @@ mktTrend = trendOf(spy_c, spy_200, spy_50, spy_50_10)
     => [float(na), float(na), float(na), float(na), float(na), float(na), float(na), float(na), float(na), float(na), float(na), float(na), float(na), float(na), float(na), float(na), false, "", "", ""]
 
 // ---------- drawing ----------
+txtSize = lblSize == "Small" ? size.small : lblSize == "Large" ? size.large : size.normal
 var array<line>  dLines  = array.new<line>()
 var array<float> dPrices = array.new<float>()
 var array<label> dLabels = array.new<label>()
@@ -136,15 +138,15 @@ lvl(float p, string txt, color col, string sty) =>
     if not na(p) and not near
         array.push(dPrices, p)
         st = sty == "dash" ? line.style_dashed : sty == "dot" ? line.style_dotted : line.style_solid
-        array.push(dLines, line.new(bar_index - 1, p, bar_index, p, extend = extend.both, color = col, style = st, width = 1))
+        array.push(dLines, line.new(bar_index - 1, p, bar_index, p, extend = extend.both, color = color.new(col, 25), style = st, width = 1))
         array.push(dLabels, label.new(bar_index + 2, p, txt + " " + str.tostring(p, format.mintick), style = label.style_label_left,
-             color = color.new(col, 85), textcolor = col, size = size.small))
+             color = color.new(col, 10), textcolor = color.white, size = txtSize))
 
-cBull = color.new(#1a7f4b, 0)
-cBear = color.new(#b3261e, 0)
-cMA   = color.new(#5b6170, 0)
-cPiv  = color.new(#8a6d1f, 0)
-cOpt  = color.new(#6a3fb5, 0)
+cBull = color.new(#14965a, 0)
+cBear = color.new(#d0342c, 0)
+cMA   = color.new(#7d8aa3, 0)
+cPiv  = color.new(#b8860b, 0)
+cOpt  = color.new(#8a5cf6, 0)
 
 if barstate.islast
     for l in dLines
@@ -165,8 +167,8 @@ if barstate.islast
     if showDesk
         if not na(eLo) and not na(eHi)
             zoneBox := box.new(bar_index - 40, eHi, bar_index + 10, eLo, border_color = color.new(isShort ? cBear : cBull, 40),
-                 bgcolor = color.new(isShort ? cBear : cBull, 88), extend = extend.right, text = isShort ? "Short zone" : "Entry zone",
-                 text_color = isShort ? cBear : cBull, text_size = size.small, text_halign = text.align_left)
+                 bgcolor = color.new(isShort ? cBear : cBull, 82), extend = extend.right, text = isShort ? "Short zone" : "Entry zone",
+                 text_color = color.white, text_size = txtSize, text_halign = text.align_left)
         lvl(trig, "Trigger (close)", color.new(#1d5fbf, 0), "dash")
         lvl(stp, "Stop", cBear, "solid")
         lvl(tg1, "Target 1", cBull, "dash")
@@ -198,11 +200,11 @@ if barstate.islast
 
 // ---------- notes table ----------
 pos = tblPos == "Top right" ? position.top_right : tblPos == "Bottom right" ? position.bottom_right : tblPos == "Top left" ? position.top_left : position.bottom_left
-var table tb = table.new(pos, 2, 9, bgcolor = color.new(chart.bg_color, 5), border_color = color.new(color.gray, 70), border_width = 1, frame_color = color.new(color.gray, 60), frame_width = 1)
+var table tb = table.new(pos, 2, 9, bgcolor = color.new(chart.bg_color, 0), border_color = color.new(color.gray, 50), border_width = 1, frame_color = color.new(color.gray, 60), frame_width = 1)
 
 cell(int r, string k, string v, color vc) =>
-    table.cell(tb, 0, r, k, text_color = color.gray, text_size = size.small, text_halign = text.align_left)
-    table.cell(tb, 1, r, v, text_color = vc, text_size = size.small, text_halign = text.align_left)
+    table.cell(tb, 0, r, k, text_color = chart.fg_color, text_size = txtSize, text_halign = text.align_left)
+    table.cell(tb, 1, r, v, text_color = vc, text_size = txtSize, text_halign = text.align_left)
 
 pct(float a, float b) => na(a) or na(b) or b == 0 ? "–" : str.tostring(100 * (a / b - 1), "#.##") + "%"
 tcol(string t) => t == "Uptrend" ? cBull : t == "Downtrend" ? cBear : cPiv
@@ -212,11 +214,11 @@ if showTable and barstate.islast
     cell(1, "Market (SPY)", mktTrend + " · SPY vs 200-day " + pct(spy_c, spy_200), tcol(mktTrend))
     cell(2, syminfo.ticker + " trend", trend + " · vs 200-day " + pct(close, d_sma200) + " · vs 50-day " + pct(close, d_sma50), tcol(trend))
     cell(3, "Desk call", deskCall == "" ? "Not in the desk universe" : deskCall, chart.fg_color)
-    cell(4, "Why", deskWhy, color.gray)
+    cell(4, "Why", deskWhy, chart.fg_color)
     cell(5, "RSI 2 / 14", str.tostring(d_rsi2, "#") + " / " + str.tostring(d_rsi14, "#") + "   ATR " + str.tostring(100 * d_atr / close, "#.#") + "%", chart.fg_color)
     cell(6, "Plan", na(stp) ? "–" : (isShort ? "Short " : "Long ") + (na(eLo) ? "" : str.tostring(eLo, format.mintick) + "–" + str.tostring(eHi, format.mintick)) + " · stop " + str.tostring(stp, format.mintick) + " · T1 " + str.tostring(tg1, format.mintick) + (na(tg2) ? "" : " · T2 " + str.tostring(tg2, format.mintick)), chart.fg_color)
     cell(7, "Options", optNote == "" ? "Waiting for the options feed" : optNote, cOpt)
-    cell(8, "AI basket: Bear 0/7", "Research only, not advice", color.gray)
+    cell(8, "AI basket: Bear 0/7", "Research only, not advice", chart.fg_color)
 
 // ---------- alerts: create one alert per chart with "Any alert() function call" ----------
 crossedUp(float p) => not na(p) and close > p and close[1] <= p
