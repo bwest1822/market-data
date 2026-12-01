@@ -1,0 +1,822 @@
+{
+ "notes": "Replays every validated setup trade (same entries/exits as the stock backtest) on daily data and prices\noption structures with Black-Scholes at entry and exit. There is no free history of real option prices,\nso implied volatility is modeled as 20-day realized volatility x 1.15 (implied usually trades above\nrealized), with no skew. Each option round trip pays a 3% half-spread on each side.\nTreat results as a comparison between structures, not as exact P&L.",
+ "n_trades": 32417,
+ "all": {
+  "stock": {
+   "n": 32417,
+   "win": 62.5,
+   "avg": 0.7,
+   "median": 0.8,
+   "pf": 1.43,
+   "worst10": -5.4
+  },
+  "Long 0.70\u0394, 45 DTE": {
+   "n": 32417,
+   "win": 49.9,
+   "avg": 1.0,
+   "median": -0.1,
+   "pf": 1.06,
+   "worst10": -56.0
+  },
+  "Long 0.50\u0394 (ATM), 45 DTE": {
+   "n": 32417,
+   "win": 47.3,
+   "avg": 2.7,
+   "median": -3.1,
+   "pf": 1.12,
+   "worst10": -67.7
+  },
+  "Long 0.30\u0394 (OTM), 45 DTE": {
+   "n": 32417,
+   "win": 44.1,
+   "avg": 6.5,
+   "median": -9.8,
+   "pf": 1.23,
+   "worst10": -81.2
+  },
+  "Long ATM, 14 DTE": {
+   "n": 32417,
+   "win": 45.6,
+   "avg": 0.8,
+   "median": -9.6,
+   "pf": 1.02,
+   "worst10": -99.6
+  },
+  "Long ATM, 30 DTE": {
+   "n": 32417,
+   "win": 46.9,
+   "avg": 3.2,
+   "median": -4.8,
+   "pf": 1.12,
+   "worst10": -82.5
+  },
+  "Long 0.60\u0394, 30 DTE": {
+   "n": 32417,
+   "win": 49.0,
+   "avg": 2.6,
+   "median": -1.2,
+   "pf": 1.11,
+   "worst10": -75.0
+  },
+  "Long ATM, 90 DTE": {
+   "n": 32417,
+   "win": 47.0,
+   "avg": 1.8,
+   "median": -2.4,
+   "pf": 1.11,
+   "worst10": -51.2
+  },
+  "Debit spread 0.60\u0394 / +2 ATR, 45 DTE": {
+   "n": 32340,
+   "win": 55.5,
+   "avg": -0.6,
+   "median": 3.2,
+   "pf": 0.96,
+   "worst10": -50.5
+  }
+ },
+ "by_iv": {
+  "low IV (bottom 30% of its year)": {
+   "stock": {
+    "n": 12948,
+    "win": 60.7,
+    "avg": 0.5,
+    "median": 0.6,
+    "pf": 1.32,
+    "worst10": -4.9
+   },
+   "Long 0.70\u0394, 45 DTE": {
+    "n": 12948,
+    "win": 51.2,
+    "avg": 3.7,
+    "median": 1.1,
+    "pf": 1.21,
+    "worst10": -55.9
+   },
+   "Long 0.50\u0394 (ATM), 45 DTE": {
+    "n": 12948,
+    "win": 49.5,
+    "avg": 8.8,
+    "median": -0.6,
+    "pf": 1.41,
+    "worst10": -65.9
+   },
+   "Long 0.30\u0394 (OTM), 45 DTE": {
+    "n": 12948,
+    "win": 47.0,
+    "avg": 18.0,
+    "median": -5.0,
+    "pf": 1.7,
+    "worst10": -76.4
+   },
+   "Long ATM, 14 DTE": {
+    "n": 12948,
+    "win": 47.7,
+    "avg": 7.6,
+    "median": -5.5,
+    "pf": 1.22,
+    "worst10": -99.3
+   },
+   "Long ATM, 30 DTE": {
+    "n": 12948,
+    "win": 48.6,
+    "avg": 9.6,
+    "median": -2.5,
+    "pf": 1.35,
+    "worst10": -81.3
+   },
+   "Long 0.60\u0394, 30 DTE": {
+    "n": 12948,
+    "win": 50.4,
+    "avg": 7.0,
+    "median": 0.4,
+    "pf": 1.28,
+    "worst10": -75.0
+   },
+   "Long ATM, 90 DTE": {
+    "n": 12948,
+    "win": 50.4,
+    "avg": 7.6,
+    "median": 0.3,
+    "pf": 1.51,
+    "worst10": -47.9
+   },
+   "Debit spread 0.60\u0394 / +2 ATR, 45 DTE": {
+    "n": 12940,
+    "win": 54.9,
+    "avg": -1.6,
+    "median": 3.1,
+    "pf": 0.9,
+    "worst10": -50.9
+   }
+  },
+  "mid IV": {
+   "stock": {
+    "n": 11597,
+    "win": 63.6,
+    "avg": 0.8,
+    "median": 0.8,
+    "pf": 1.51,
+    "worst10": -5.3
+   },
+   "Long 0.70\u0394, 45 DTE": {
+    "n": 11597,
+    "win": 50.1,
+    "avg": 0.8,
+    "median": 0.1,
+    "pf": 1.05,
+    "worst10": -56.3
+   },
+   "Long 0.50\u0394 (ATM), 45 DTE": {
+    "n": 11597,
+    "win": 47.2,
+    "avg": 1.6,
+    "median": -3.3,
+    "pf": 1.07,
+    "worst10": -68.7
+   },
+   "Long 0.30\u0394 (OTM), 45 DTE": {
+    "n": 11597,
+    "win": 43.2,
+    "avg": 3.2,
+    "median": -10.9,
+    "pf": 1.11,
+    "worst10": -83.1
+   },
+   "Long ATM, 14 DTE": {
+    "n": 11597,
+    "win": 45.4,
+    "avg": -0.7,
+    "median": -9.9,
+    "pf": 0.98,
+    "worst10": -99.7
+   },
+   "Long ATM, 30 DTE": {
+    "n": 11597,
+    "win": 46.8,
+    "avg": 2.2,
+    "median": -4.5,
+    "pf": 1.08,
+    "worst10": -83.8
+   },
+   "Long 0.60\u0394, 30 DTE": {
+    "n": 11597,
+    "win": 49.2,
+    "avg": 2.2,
+    "median": -0.9,
+    "pf": 1.09,
+    "worst10": -75.6
+   },
+   "Long ATM, 90 DTE": {
+    "n": 11597,
+    "win": 46.2,
+    "avg": 0.6,
+    "median": -3.1,
+    "pf": 1.03,
+    "worst10": -52.1
+   },
+   "Debit spread 0.60\u0394 / +2 ATR, 45 DTE": {
+    "n": 11558,
+    "win": 56.2,
+    "avg": 0.4,
+    "median": 3.5,
+    "pf": 1.03,
+    "worst10": -50.6
+   }
+  },
+  "high IV (top 30%)": {
+   "stock": {
+    "n": 7402,
+    "win": 63.5,
+    "avg": 0.7,
+    "median": 1.0,
+    "pf": 1.42,
+    "worst10": -6.2
+   },
+   "Long 0.70\u0394, 45 DTE": {
+    "n": 7402,
+    "win": 46.9,
+    "avg": -4.2,
+    "median": -2.2,
+    "pf": 0.75,
+    "worst10": -55.8
+   },
+   "Long 0.50\u0394 (ATM), 45 DTE": {
+    "n": 7402,
+    "win": 43.4,
+    "avg": -7.3,
+    "median": -6.9,
+    "pf": 0.69,
+    "worst10": -70.9
+   },
+   "Long 0.30\u0394 (OTM), 45 DTE": {
+    "n": 7402,
+    "win": 39.9,
+    "avg": -10.1,
+    "median": -15.1,
+    "pf": 0.68,
+    "worst10": -88.8
+   },
+   "Long ATM, 14 DTE": {
+    "n": 7402,
+    "win": 42.1,
+    "avg": -10.2,
+    "median": -15.0,
+    "pf": 0.71,
+    "worst10": -99.8
+   },
+   "Long ATM, 30 DTE": {
+    "n": 7402,
+    "win": 43.8,
+    "avg": -7.7,
+    "median": -8.2,
+    "pf": 0.72,
+    "worst10": -83.9
+   },
+   "Long 0.60\u0394, 30 DTE": {
+    "n": 7402,
+    "win": 46.0,
+    "avg": -5.5,
+    "median": -4.0,
+    "pf": 0.76,
+    "worst10": -74.3
+   },
+   "Long ATM, 90 DTE": {
+    "n": 7402,
+    "win": 42.1,
+    "avg": -7.3,
+    "median": -6.2,
+    "pf": 0.62,
+    "worst10": -57.3
+   },
+   "Debit spread 0.60\u0394 / +2 ATR, 45 DTE": {
+    "n": 7376,
+    "win": 55.0,
+    "avg": -0.7,
+    "median": 2.5,
+    "pf": 0.94,
+    "worst10": -49.2
+   }
+  }
+ },
+ "by_setup": {
+  "20-day breakout after squeeze (long)": {
+   "stock": {
+    "n": 4183,
+    "win": 48.0,
+    "avg": 1.1,
+    "median": -0.5,
+    "pf": 1.42,
+    "worst10": -7.1
+   },
+   "Long 0.70\u0394, 45 DTE": {
+    "n": 4183,
+    "win": 39.2,
+    "avg": 6.8,
+    "median": -30.3,
+    "pf": 1.23,
+    "worst10": -64.6
+   },
+   "Long 0.50\u0394 (ATM), 45 DTE": {
+    "n": 4183,
+    "win": 34.8,
+    "avg": 10.7,
+    "median": -42.8,
+    "pf": 1.29,
+    "worst10": -79.7
+   },
+   "Long 0.30\u0394 (OTM), 45 DTE": {
+    "n": 4183,
+    "win": 28.6,
+    "avg": 19.2,
+    "median": -56.0,
+    "pf": 1.4,
+    "worst10": -92.8
+   },
+   "Long ATM, 14 DTE": {
+    "n": 4183,
+    "win": 31.9,
+    "avg": 0.4,
+    "median": -78.1,
+    "pf": 1.01,
+    "worst10": -100.0
+   },
+   "Long ATM, 30 DTE": {
+    "n": 4183,
+    "win": 32.5,
+    "avg": 11.3,
+    "median": -60.7,
+    "pf": 1.23,
+    "worst10": -98.2
+   },
+   "Long 0.60\u0394, 30 DTE": {
+    "n": 4183,
+    "win": 36.4,
+    "avg": 9.8,
+    "median": -51.0,
+    "pf": 1.23,
+    "worst10": -90.9
+   },
+   "Long ATM, 90 DTE": {
+    "n": 4183,
+    "win": 37.6,
+    "avg": 9.7,
+    "median": -24.6,
+    "pf": 1.37,
+    "worst10": -60.6
+   },
+   "Debit spread 0.60\u0394 / +2 ATR, 45 DTE": {
+    "n": 4166,
+    "win": 46.1,
+    "avg": 2.8,
+    "median": -15.4,
+    "pf": 1.11,
+    "worst10": -58.2
+   }
+  },
+  "3-day selloff in uptrend (long)": {
+   "stock": {
+    "n": 6741,
+    "win": 69.1,
+    "avg": 0.4,
+    "median": 0.8,
+    "pf": 1.45,
+    "worst10": -3.5
+   },
+   "Long 0.70\u0394, 45 DTE": {
+    "n": 6741,
+    "win": 54.0,
+    "avg": -1.4,
+    "median": 2.0,
+    "pf": 0.88,
+    "worst10": -46.8
+   },
+   "Long 0.50\u0394 (ATM), 45 DTE": {
+    "n": 6741,
+    "win": 52.3,
+    "avg": -0.3,
+    "median": 1.8,
+    "pf": 0.98,
+    "worst10": -54.4
+   },
+   "Long 0.30\u0394 (OTM), 45 DTE": {
+    "n": 6741,
+    "win": 50.2,
+    "avg": 1.9,
+    "median": 0.1,
+    "pf": 1.1,
+    "worst10": -63.3
+   },
+   "Long ATM, 14 DTE": {
+    "n": 6741,
+    "win": 51.9,
+    "avg": 1.4,
+    "median": 2.6,
+    "pf": 1.06,
+    "worst10": -87.0
+   },
+   "Long ATM, 30 DTE": {
+    "n": 6741,
+    "win": 52.9,
+    "avg": 0.3,
+    "median": 2.6,
+    "pf": 1.02,
+    "worst10": -64.6
+   },
+   "Long 0.60\u0394, 30 DTE": {
+    "n": 6741,
+    "win": 54.2,
+    "avg": -0.2,
+    "median": 3.2,
+    "pf": 0.98,
+    "worst10": -60.1
+   },
+   "Long ATM, 90 DTE": {
+    "n": 6741,
+    "win": 50.2,
+    "avg": -1.3,
+    "median": 0.1,
+    "pf": 0.89,
+    "worst10": -40.9
+   },
+   "Debit spread 0.60\u0394 / +2 ATR, 45 DTE": {
+    "n": 6740,
+    "win": 59.5,
+    "avg": -2.4,
+    "median": 3.4,
+    "pf": 0.74,
+    "worst10": -42.6
+   }
+  },
+  "55-day high breakout (long)": {
+   "stock": {
+    "n": 5563,
+    "win": 50.0,
+    "avg": 1.1,
+    "median": -0.0,
+    "pf": 1.38,
+    "worst10": -7.4
+   },
+   "Long 0.70\u0394, 45 DTE": {
+    "n": 5563,
+    "win": 38.7,
+    "avg": 2.9,
+    "median": -27.7,
+    "pf": 1.1,
+    "worst10": -65.3
+   },
+   "Long 0.50\u0394 (ATM), 45 DTE": {
+    "n": 5563,
+    "win": 32.4,
+    "avg": 2.1,
+    "median": -44.9,
+    "pf": 1.05,
+    "worst10": -82.0
+   },
+   "Long 0.30\u0394 (OTM), 45 DTE": {
+    "n": 5563,
+    "win": 25.7,
+    "avg": 3.4,
+    "median": -61.9,
+    "pf": 1.07,
+    "worst10": -95.3
+   },
+   "Long ATM, 14 DTE": {
+    "n": 5563,
+    "win": 30.8,
+    "avg": -7.9,
+    "median": -80.8,
+    "pf": 0.86,
+    "worst10": -100.0
+   },
+   "Long ATM, 30 DTE": {
+    "n": 5563,
+    "win": 31.3,
+    "avg": 2.1,
+    "median": -62.5,
+    "pf": 1.04,
+    "worst10": -99.1
+   },
+   "Long 0.60\u0394, 30 DTE": {
+    "n": 5563,
+    "win": 36.2,
+    "avg": 3.7,
+    "median": -49.4,
+    "pf": 1.09,
+    "worst10": -92.2
+   },
+   "Long ATM, 90 DTE": {
+    "n": 5563,
+    "win": 33.7,
+    "avg": 1.6,
+    "median": -28.7,
+    "pf": 1.06,
+    "worst10": -64.3
+   },
+   "Debit spread 0.60\u0394 / +2 ATR, 45 DTE": {
+    "n": 5533,
+    "win": 48.0,
+    "avg": 4.5,
+    "median": -8.3,
+    "pf": 1.19,
+    "worst10": -59.0
+   }
+  },
+  "Capitulation bounce below 200 (long)": {
+   "stock": {
+    "n": 3518,
+    "win": 67.2,
+    "avg": 0.9,
+    "median": 1.2,
+    "pf": 1.57,
+    "worst10": -5.4
+   },
+   "Long 0.70\u0394, 45 DTE": {
+    "n": 3518,
+    "win": 56.5,
+    "avg": 2.2,
+    "median": 5.6,
+    "pf": 1.17,
+    "worst10": -52.2
+   },
+   "Long 0.50\u0394 (ATM), 45 DTE": {
+    "n": 3518,
+    "win": 56.1,
+    "avg": 6.4,
+    "median": 6.8,
+    "pf": 1.4,
+    "worst10": -60.8
+   },
+   "Long 0.30\u0394 (OTM), 45 DTE": {
+    "n": 3518,
+    "win": 54.9,
+    "avg": 14.3,
+    "median": 6.7,
+    "pf": 1.74,
+    "worst10": -68.8
+   },
+   "Long ATM, 14 DTE": {
+    "n": 3518,
+    "win": 53.2,
+    "avg": 9.8,
+    "median": 7.5,
+    "pf": 1.37,
+    "worst10": -91.6
+   },
+   "Long ATM, 30 DTE": {
+    "n": 3518,
+    "win": 55.4,
+    "avg": 7.4,
+    "median": 7.8,
+    "pf": 1.4,
+    "worst10": -70.8
+   },
+   "Long 0.60\u0394, 30 DTE": {
+    "n": 3518,
+    "win": 56.1,
+    "avg": 5.0,
+    "median": 7.7,
+    "pf": 1.3,
+    "worst10": -67.0
+   },
+   "Long ATM, 90 DTE": {
+    "n": 3518,
+    "win": 56.1,
+    "avg": 5.1,
+    "median": 4.5,
+    "pf": 1.42,
+    "worst10": -45.6
+   },
+   "Debit spread 0.60\u0394 / +2 ATR, 45 DTE": {
+    "n": 3515,
+    "win": 59.5,
+    "avg": -2.2,
+    "median": 5.2,
+    "pf": 0.8,
+    "worst10": -46.6
+   }
+  },
+  "RSI2 overbought in downtrend (short)": {
+   "stock": {
+    "n": 489,
+    "win": 63.6,
+    "avg": 0.4,
+    "median": 0.6,
+    "pf": 1.46,
+    "worst10": -3.0
+   },
+   "Long 0.70\u0394, 45 DTE": {
+    "n": 489,
+    "win": 40.5,
+    "avg": -5.4,
+    "median": -3.6,
+    "pf": 0.5,
+    "worst10": -40.8
+   },
+   "Long 0.50\u0394 (ATM), 45 DTE": {
+    "n": 489,
+    "win": 39.1,
+    "avg": -7.4,
+    "median": -6.4,
+    "pf": 0.51,
+    "worst10": -48.7
+   },
+   "Long 0.30\u0394 (OTM), 45 DTE": {
+    "n": 489,
+    "win": 37.0,
+    "avg": -10.1,
+    "median": -12.0,
+    "pf": 0.52,
+    "worst10": -61.4
+   },
+   "Long ATM, 14 DTE": {
+    "n": 489,
+    "win": 40.3,
+    "avg": -11.3,
+    "median": -12.7,
+    "pf": 0.58,
+    "worst10": -85.2
+   },
+   "Long ATM, 30 DTE": {
+    "n": 489,
+    "win": 39.7,
+    "avg": -8.0,
+    "median": -7.4,
+    "pf": 0.56,
+    "worst10": -58.5
+   },
+   "Long 0.60\u0394, 30 DTE": {
+    "n": 489,
+    "win": 41.1,
+    "avg": -6.6,
+    "median": -5.0,
+    "pf": 0.57,
+    "worst10": -53.9
+   },
+   "Long ATM, 90 DTE": {
+    "n": 489,
+    "win": 35.4,
+    "avg": -7.0,
+    "median": -6.3,
+    "pf": 0.42,
+    "worst10": -36.0
+   },
+   "Debit spread 0.60\u0394 / +2 ATR, 45 DTE": {
+    "n": 489,
+    "win": 48.3,
+    "avg": -4.0,
+    "median": -0.4,
+    "pf": 0.52,
+    "worst10": -36.2
+   }
+  },
+  "RSI2 pullback (long)": {
+   "stock": {
+    "n": 11923,
+    "win": 68.3,
+    "avg": 0.5,
+    "median": 0.8,
+    "pf": 1.45,
+    "worst10": -3.8
+   },
+   "Long 0.70\u0394, 45 DTE": {
+    "n": 11923,
+    "win": 55.0,
+    "avg": -0.7,
+    "median": 2.9,
+    "pf": 0.94,
+    "worst10": -47.7
+   },
+   "Long 0.50\u0394 (ATM), 45 DTE": {
+    "n": 11923,
+    "win": 53.7,
+    "avg": 1.1,
+    "median": 2.8,
+    "pf": 1.07,
+    "worst10": -55.3
+   },
+   "Long 0.30\u0394 (OTM), 45 DTE": {
+    "n": 11923,
+    "win": 51.6,
+    "avg": 4.4,
+    "median": 1.7,
+    "pf": 1.24,
+    "worst10": -64.1
+   },
+   "Long ATM, 14 DTE": {
+    "n": 11923,
+    "win": 51.8,
+    "avg": 2.5,
+    "median": 3.1,
+    "pf": 1.1,
+    "worst10": -88.1
+   },
+   "Long ATM, 30 DTE": {
+    "n": 11923,
+    "win": 53.7,
+    "avg": 1.6,
+    "median": 3.6,
+    "pf": 1.09,
+    "worst10": -65.2
+   },
+   "Long 0.60\u0394, 30 DTE": {
+    "n": 11923,
+    "win": 54.7,
+    "avg": 0.7,
+    "median": 4.1,
+    "pf": 1.05,
+    "worst10": -61.1
+   },
+   "Long ATM, 90 DTE": {
+    "n": 11923,
+    "win": 52.5,
+    "avg": 0.2,
+    "median": 1.4,
+    "pf": 1.02,
+    "worst10": -41.5
+   },
+   "Debit spread 0.60\u0394 / +2 ATR, 45 DTE": {
+    "n": 11897,
+    "win": 59.1,
+    "avg": -2.5,
+    "median": 3.8,
+    "pf": 0.74,
+    "worst10": -43.4
+   }
+  }
+ },
+ "recent_2015on": {
+  "stock": {
+   "n": 16923,
+   "win": 62.5,
+   "avg": 0.8,
+   "median": 0.8,
+   "pf": 1.5,
+   "worst10": -5.5
+  },
+  "Long 0.70\u0394, 45 DTE": {
+   "n": 16923,
+   "win": 49.6,
+   "avg": 2.3,
+   "median": -0.3,
+   "pf": 1.14,
+   "worst10": -55.7
+  },
+  "Long 0.50\u0394 (ATM), 45 DTE": {
+   "n": 16923,
+   "win": 47.0,
+   "avg": 4.8,
+   "median": -3.5,
+   "pf": 1.22,
+   "worst10": -67.5
+  },
+  "Long 0.30\u0394 (OTM), 45 DTE": {
+   "n": 16923,
+   "win": 43.9,
+   "avg": 10.2,
+   "median": -10.0,
+   "pf": 1.36,
+   "worst10": -80.9
+  },
+  "Long ATM, 14 DTE": {
+   "n": 16923,
+   "win": 45.5,
+   "avg": 2.5,
+   "median": -9.9,
+   "pf": 1.07,
+   "worst10": -99.3
+  },
+  "Long ATM, 30 DTE": {
+   "n": 16923,
+   "win": 46.7,
+   "avg": 5.7,
+   "median": -5.1,
+   "pf": 1.21,
+   "worst10": -82.2
+  },
+  "Long 0.60\u0394, 30 DTE": {
+   "n": 16923,
+   "win": 48.8,
+   "avg": 4.6,
+   "median": -1.4,
+   "pf": 1.19,
+   "worst10": -74.5
+  },
+  "Long ATM, 90 DTE": {
+   "n": 16923,
+   "win": 46.9,
+   "avg": 3.4,
+   "median": -2.6,
+   "pf": 1.21,
+   "worst10": -51.1
+  },
+  "Debit spread 0.60\u0394 / +2 ATR, 45 DTE": {
+   "n": 16879,
+   "win": 55.5,
+   "avg": -0.1,
+   "median": 3.1,
+   "pf": 0.99,
+   "worst10": -50.3
+  }
+ }
+}

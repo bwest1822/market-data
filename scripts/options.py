@@ -71,13 +71,31 @@ def analyze(t):
     near = next((e for e, d in days if d >= 5), None)
     swing_c = [(e, d) for e, d in days if 21 <= d <= 75]
     swing = min(swing_c, key=lambda x: abs(x[1] - 35))[0] if swing_c else None
-    out = dict(spot=spot, quote_time=q.get('trade_date'), expiries={})
+    out = dict(spot=spot, quote_time=q.get('trade_date'), expiries={}, candidates=[])
+    # candidate contracts for the options plan: expirations nearest 30, 45, 60 and 90 days, 0.25-0.85 delta
+    cand_exps = []
+    for target in (30, 45, 60, 90):
+        pool = [(e, d) for e, d in days if 20 <= d <= 130]
+        if pool:
+            e = min(pool, key=lambda x: abs(x[1] - target))[0]
+            if e not in cand_exps: cand_exps.append(e)
+    chains = {}
+    for e in cand_exps:
+        opts = as_list((get('markets/options/chains', symbol=t, expiration=e, greeks='true').get('options') or {}).get('option'))
+        opts = [o for o in opts if o.get('root_symbol', t) == t] or opts
+        chains[e] = opts
+        for o in opts:
+            dlt = abs((o.get('greeks') or {}).get('delta') or 0)
+            if 0.25 <= dlt <= 0.85 and (o.get('ask') or 0) > 0:
+                out['candidates'].append(contract(o, spot) | dict(dte=(dt.date.fromisoformat(e) - today).days))
     walls_c, walls_p, gex = {}, {}, {}
     for label, e in (('near', near), ('swing', swing)):
         if not e or e in [x.get('exp') for x in out['expiries'].values()]:
             continue
-        opts = as_list((get('markets/options/chains', symbol=t, expiration=e, greeks='true').get('options') or {}).get('option'))
-        opts = [o for o in opts if o.get('root_symbol', t) == t] or opts
+        opts = chains.get(e)
+        if opts is None:
+            opts = as_list((get('markets/options/chains', symbol=t, expiration=e, greeks='true').get('options') or {}).get('option'))
+            opts = [o for o in opts if o.get('root_symbol', t) == t] or opts
         if not opts:
             continue
         atm = min({o['strike'] for o in opts}, key=lambda k: abs(k - spot))
