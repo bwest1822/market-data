@@ -133,7 +133,7 @@ def main():
                           ('TLT', 'Long Treasuries (TLT)', 'up = yields falling'), ('UUP', 'US dollar (UUP)', 'up = tighter conditions'), ('GLD', 'Gold (GLD)', 'up = hedging demand')):
         try:
             px, pc, c = price(t)
-            gauges.append(dict(t=t, name=name, read=read, chg=r2(100 * (px / pc - 1)), chg5=r2(100 * (px / c[-6] - 1)), above50=bool(sma(c, 50) and px > sma(c, 50))))
+            gauges.append(dict(t=t, name=name, read=read, chg=r2(100 * (px / pc - 1)), chg5=r2(100 * (px / c[-6] - 1)), above50=bool(sma(c, 50) and px > sma(c, 50)), ref5=r2(c[-6])))
         except Exception:
             pass
     spy = smc.levels('SPY', stats)
@@ -144,7 +144,7 @@ def main():
                          spy=dict(structure=spy['trend'], zone=spy['dealing_range']['zone'], flip_up=spy['internal']['flip_up'],
                                   flip_down=spy['internal']['flip_down'], invalidation=spy['next']['invalidation'], draw=spy['next']['draw'],
                                   ma200=r2(sma(closes('SPY')[0], 200))),
-                         watch=mk.get('watch', [])[:4], plan=mk.get('plan', [])[:4], gauges=gauges)
+                         watch=mk.get('watch', [])[:4], plan=mk.get('plan', [])[:4], gauges=gauges, ai_members=aim)
     # holdings
     hold, total_val, at_risk, ai_val = [], 0.0, 0.0, 0.0
     for t in HOLDINGS:
