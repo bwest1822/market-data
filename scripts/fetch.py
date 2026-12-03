@@ -20,11 +20,19 @@ for t in chunk:
         log.append(f'{t}: HTTP {e.code}'); continue
     except Exception as e:
         log.append(f'{t}: {e}'); continue
+    # a split or dividend changes every past adjusted price: refetch the full history now (one extra request),
+    # so the file is never missing between runs
+    if rows and any(d.get('splitFactor', 1) != 1 or d.get('divCash', 0) for d in data):
+        try:
+            full_url = f'https://api.tiingo.com/tiingo/daily/{t.replace(".", "-")}/prices?startDate=1999-01-01&token={TOKEN}'
+            with urllib.request.urlopen(urllib.request.Request(full_url, headers={'Content-Type': 'application/json'}), timeout=120) as r:
+                data = json.load(r)
+            rows = []; time.sleep(1)
+            log.append(f'{t}: corporate action, refetched full history')
+        except Exception as e:
+            log.append(f'{t}: corporate action, full refetch failed ({e}); kept old file'); continue
     new = [[d['date'][:10], d['adjOpen'], d['adjHigh'], d['adjLow'], d['adjClose'], d['adjVolume']] for d in data if d.get('adjClose') is not None]
     if not new: continue
-    # a split or dividend changes past adjusted prices: if the first new bar's ratio vs raw differs, refetch full history next run
-    if rows and any(d.get('splitFactor', 1) != 1 or d.get('divCash', 0) for d in data):
-        os.remove(path); log.append(f'{t}: corporate action, will refetch full history'); continue
     with open(path, 'a' if rows else 'w', newline='') as f:
         w = csv.writer(f)
         if not rows: w.writerow(['date', 'open', 'high', 'low', 'close', 'volume'])
