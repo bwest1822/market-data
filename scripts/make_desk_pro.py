@@ -95,6 +95,8 @@ swingLen = input.int(5, "Swing length", minval = 2, maxval = 20, group = gC, too
 intLen   = input.int(2, "Internal swing length", minval = 1, maxval = 5, group = gC)
 fvgMin   = input.float(0.25, "Minimum FVG (x ATR)", step = 0.05, group = gC)
 vpBars   = input.int(120, "Volume profile bars", minval = 20, maxval = 500, group = gC)
+armBars  = input.int(20, "Setup expires if no retest within (bars)", minval = 3, maxval = 200, group = gC)
+allowShort = input.bool(false, "Research: arm short setups", group = gC, tooltip = "Off by default: the bearish sweep → CHoCH → FVG sequence lost money in testing. Turn on only to study it.")
 
 phone = layout == "Phone"
 txt = phone ? size.small : txtOpt == "Small" ? size.small : txtOpt == "Large" ? size.large : size.normal
@@ -181,6 +183,10 @@ var float sweepHighPx = na
 var int armed = 0
 var float armStop = na
 var float armEntry = na
+// setup lifecycle: each armed setup gets an ID; its retest alert fires once; it ends on fill outcome, invalidation, target-before-entry or expiry
+var int setupId = 0
+var int armBar = na
+var bool retestHit = false
 
 if not na(iph)
     intH := iph
@@ -252,10 +258,13 @@ if not na(lastH) and not hBroken and close > lastH
             break
     zones.push(Zone.new(1, high[obK], low[obK], bar_index - obK, true))
     if kind == "CHoCH" and not na(sweepLowBar) and bar_index - sweepLowBar <= 10
+        setupId += 1
         armed := 1
+        armBar := bar_index
+        retestHit := false
         armStop := sweepLowPx - 0.1 * atr
         armEntry := na
-        alert(syminfo.ticker + ": LONG setup armed (sell-side sweep → CHoCH up). Watch the bull FVG retest; stop " + str.tostring(armStop, format.mintick), alert.freq_once_per_bar_close)
+        alert(syminfo.ticker + " #" + str.tostring(setupId) + ": LONG setup armed (sell-side sweep → CHoCH up). Watch the bull FVG retest; stop " + str.tostring(armStop, format.mintick), alert.freq_once_per_bar_close)
     alert(syminfo.ticker + ": " + kind + " up through " + str.tostring(lastH, format.mintick), alert.freq_once_per_bar_close)
     lastBreak := kind + " ↑ " + str.tostring(lastH, format.mintick)
     lastBreakBar := bar_index
@@ -280,11 +289,14 @@ if not na(lastL) and not lBroken and close < lastL
             obK := k
             break
     zones.push(Zone.new(-1, high[obK], low[obK], bar_index - obK, true))
-    if kind == "CHoCH" and not na(sweepHighBar) and bar_index - sweepHighBar <= 10
+    if allowShort and kind == "CHoCH" and not na(sweepHighBar) and bar_index - sweepHighBar <= 10
+        setupId += 1
         armed := -1
+        armBar := bar_index
+        retestHit := false
         armStop := sweepHighPx + 0.1 * atr
         armEntry := na
-        alert(syminfo.ticker + ": SHORT setup armed (buy-side sweep → CHoCH down). Watch the bear FVG retest; stop " + str.tostring(armStop, format.mintick), alert.freq_once_per_bar_close)
+        alert(syminfo.ticker + " #" + str.tostring(setupId) + ": SHORT setup armed (research) (buy-side sweep → CHoCH down). Watch the bear FVG retest; stop " + str.tostring(armStop, format.mintick), alert.freq_once_per_bar_close)
     alert(syminfo.ticker + ": " + kind + " down through " + str.tostring(lastL, format.mintick), alert.freq_once_per_bar_close)
     lastBreak := kind + " ↓ " + str.tostring(lastL, format.mintick)
     lastBreakBar := bar_index
@@ -314,21 +326,32 @@ if zones.size() > 0
     while zones.size() > 60
         zones.shift()
 
-// armed setup: entry at the newest FVG edge in its direction; done at stop or 2R
-if armed != 0
+// armed setup: entry at the newest FVG edge in its direction. Ends once: stop or 2R after the retest,
+// invalidation (close through the stop), target reached before any retest, or no retest within armBars.
+if armed != 0 and bar_index > armBar
+    string sid = syminfo.ticker + " #" + str.tostring(setupId)
     if na(armEntry) and zones.size() > 0
         for k = zones.size() - 1 to 0
             Zone z = zones.get(k)
             if z.dir == armed and not z.ob
                 armEntry := armed == 1 ? z.top : z.bot
                 break
-    if not na(armEntry)
-        float tgt = armEntry + armed * 2 * math.abs(armEntry - armStop)
-        if (armed == 1 and low <= armEntry) or (armed == -1 and high >= armEntry)
-            alert(syminfo.ticker + ": setup retest at " + str.tostring(armEntry, format.mintick) + " · stop " + str.tostring(armStop, format.mintick) + " · 2R " + str.tostring(tgt, format.mintick), alert.freq_once_per_bar)
-        if (armed == 1 and (close < armStop or high >= tgt)) or (armed == -1 and (close > armStop or low <= tgt))
-            armed := 0
-            armEntry := na
+    float tgt = na(armEntry) ? na : armEntry + armed * 2 * math.abs(armEntry - armStop)
+    string endWhy = ""
+    if (armed == 1 and close < armStop) or (armed == -1 and close > armStop)
+        endWhy := retestHit ? "stopped out" : "invalidated before entry (closed through the stop)"
+    else if not na(tgt) and ((armed == 1 and high >= tgt) or (armed == -1 and low <= tgt))
+        endWhy := retestHit ? "2R target reached" : "cancelled: target reached before any retest (no chase)"
+    else if not retestHit and not na(armEntry) and ((armed == 1 and low <= armEntry) or (armed == -1 and high >= armEntry))
+        retestHit := true
+        alert(sid + ": setup retest at " + str.tostring(armEntry, format.mintick) + " · stop " + str.tostring(armStop, format.mintick) + " · 2R " + str.tostring(tgt, format.mintick), alert.freq_once_per_bar_close)
+    else if not retestHit and bar_index - armBar > armBars
+        endWhy := "expired: no retest within " + str.tostring(armBars) + " bars"
+    if endWhy != ""
+        alert(sid + ": setup ended, " + endWhy, alert.freq_once_per_bar_close)
+        armed := 0
+        armEntry := na
+        retestHit := false
 
 // ---------------- level registry (last bar) ----------------
 var array<float>  Lp = array.new<float>()
