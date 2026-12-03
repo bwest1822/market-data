@@ -1,0 +1,1538 @@
+{
+ "generated": "2026-12-03T22:22Z",
+ "setups": [
+  {
+   "id": "C-AAPL-2026-12-02-494",
+   "pb": "C",
+   "name": "Bullish trend continuation",
+   "deploy": "paper",
+   "t": "AAPL",
+   "state": "RETEST_DETECTED",
+   "stop": 339.85,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-12-02",
+     "bar": 7021,
+     "price": 350.95,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-12-02",
+     "bar": 7021,
+     "price": 350.95,
+     "tf": "1D",
+     "reason": "pullback into discount (equilibrium 350.03)"
+    }
+   ]
+  },
+  {
+   "id": "A-AVGO-2026-11-25-2764",
+   "pb": "A",
+   "name": "Bullish liquidity sweep reversal",
+   "deploy": "paper",
+   "t": "AVGO",
+   "state": "LIQUIDITY_SWEPT",
+   "stop": 275.69,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-25",
+     "bar": 4353,
+     "price": 300.86,
+     "tf": "1D",
+     "reason": "liquidity pool near price"
+    },
+    {
+     "state": "LIQUIDITY_SWEPT",
+     "date": "2026-11-25",
+     "bar": 4353,
+     "price": 300.86,
+     "tf": "1D",
+     "reason": "swept sell-side liquidity 279.06 and closed back inside"
+    }
+   ]
+  },
+  {
+   "id": "D-AVGO-2026-12-01-3062",
+   "pb": "D",
+   "name": "Bearish trend continuation",
+   "deploy": "research",
+   "t": "AVGO",
+   "state": "RETEST_DETECTED",
+   "stop": 371.45,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-12-01",
+     "bar": 4356,
+     "price": 341.86,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-12-01",
+     "bar": 4356,
+     "price": 341.86,
+     "tf": "1D",
+     "reason": "pullback into premium (equilibrium 323.63)"
+    }
+   ]
+  },
+  {
+   "id": "B-META-2026-12-01-3279",
+   "pb": "B",
+   "name": "Bearish liquidity sweep reversal",
+   "deploy": "research",
+   "t": "META",
+   "state": "LIQUIDITY_SWEPT",
+   "stop": 654.97,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-12-01",
+     "bar": 3654,
+     "price": 647.97,
+     "tf": "1D",
+     "reason": "liquidity pool near price"
+    },
+    {
+     "state": "LIQUIDITY_SWEPT",
+     "date": "2026-12-01",
+     "bar": 3654,
+     "price": 647.97,
+     "tf": "1D",
+     "reason": "swept buy-side liquidity 648.45 and closed back inside"
+    }
+   ]
+  },
+  {
+   "id": "B-LLY-2026-12-01-4282",
+   "pb": "B",
+   "name": "Bearish liquidity sweep reversal",
+   "deploy": "research",
+   "t": "LLY",
+   "state": "LIQUIDITY_SWEPT",
+   "stop": 1423.86,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-12-01",
+     "bar": 7020,
+     "price": 1376.94,
+     "tf": "1D",
+     "reason": "liquidity pool near price"
+    },
+    {
+     "state": "LIQUIDITY_SWEPT",
+     "date": "2026-12-01",
+     "bar": 7020,
+     "price": 1376.94,
+     "tf": "1D",
+     "reason": "swept buy-side liquidity 1415.0 and closed back inside"
+    }
+   ]
+  },
+  {
+   "id": "D-MU-2026-12-01-5312",
+   "pb": "D",
+   "name": "Bearish trend continuation",
+   "deploy": "research",
+   "t": "MU",
+   "state": "RETEST_DETECTED",
+   "stop": 767.05,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-12-01",
+     "bar": 7020,
+     "price": 731.58,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-12-01",
+     "bar": 7020,
+     "price": 731.58,
+     "tf": "1D",
+     "reason": "pullback into premium (equilibrium 654.07)"
+    }
+   ]
+  },
+  {
+   "id": "D-JPM-2026-12-02-6037",
+   "pb": "D",
+   "name": "Bearish trend continuation",
+   "deploy": "research",
+   "t": "JPM",
+   "state": "RETEST_DETECTED",
+   "stop": 347.95,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-12-02",
+     "bar": 7021,
+     "price": 325.1,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-12-02",
+     "bar": 7021,
+     "price": 325.1,
+     "tf": "1D",
+     "reason": "pullback into premium (equilibrium 328.19)"
+    }
+   ]
+  },
+  {
+   "id": "C-WMT-2026-12-02-6641",
+   "pb": "C",
+   "name": "Bullish trend continuation",
+   "deploy": "paper",
+   "t": "WMT",
+   "state": "RETEST_DETECTED",
+   "stop": 122.99,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-12-02",
+     "bar": 7021,
+     "price": 126.64,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-12-02",
+     "bar": 7021,
+     "price": 126.64,
+     "tf": "1D",
+     "reason": "pullback into discount (equilibrium 128.23)"
+    }
+   ]
+  },
+  {
+   "id": "A-AMD-2026-11-24-6978",
+   "pb": "A",
+   "name": "Bullish liquidity sweep reversal",
+   "deploy": "paper",
+   "t": "AMD",
+   "state": "LIQUIDITY_SWEPT",
+   "stop": 390.45,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-24",
+     "bar": 7016,
+     "price": 413.27,
+     "tf": "1D",
+     "reason": "liquidity pool near price"
+    },
+    {
+     "state": "LIQUIDITY_SWEPT",
+     "date": "2026-11-24",
+     "bar": 7016,
+     "price": 413.27,
+     "tf": "1D",
+     "reason": "swept sell-side liquidity 402.1 and closed back inside"
+    }
+   ]
+  },
+  {
+   "id": "C-AMD-2026-11-25-7303",
+   "pb": "C",
+   "name": "Bullish trend continuation",
+   "deploy": "paper",
+   "t": "AMD",
+   "state": "MANAGING_POSITION",
+   "stop": 396.85,
+   "target": 507.6,
+   "zone": null,
+   "log": [
+    {
+     "state": "QUALIFICATION_PENDING",
+     "date": "2026-11-27",
+     "bar": 7018,
+     "price": 424.54,
+     "tf": "1D",
+     "reason": "checking room to target and reward-to-risk"
+    },
+    {
+     "state": "QUALIFIED",
+     "date": "2026-11-27",
+     "bar": 7018,
+     "price": 424.54,
+     "tf": "1D",
+     "reason": "3.0R of room; target 507.6"
+    },
+    {
+     "state": "APPROVAL_PENDING",
+     "date": "2026-11-27",
+     "bar": 7018,
+     "price": 424.54,
+     "tf": "1D",
+     "reason": "research: auto-approved for scoring"
+    },
+    {
+     "state": "ORDER_SUBMITTED",
+     "date": "2026-11-27",
+     "bar": 7018,
+     "price": 424.54,
+     "tf": "1D",
+     "reason": "enter at the next open"
+    },
+    {
+     "state": "POSITION_OPEN",
+     "date": "2026-11-30",
+     "bar": 7019,
+     "price": 427.78,
+     "tf": "1D",
+     "reason": "filled at the open 434.29"
+    },
+    {
+     "state": "MANAGING_POSITION",
+     "date": "2026-12-01",
+     "bar": 7020,
+     "price": 463.7,
+     "tf": "1D",
+     "reason": "position under management"
+    }
+   ]
+  },
+  {
+   "id": "A-JNJ-2026-11-19-8888",
+   "pb": "A",
+   "name": "Bullish liquidity sweep reversal",
+   "deploy": "paper",
+   "t": "JNJ",
+   "state": "LIQUIDITY_SWEPT",
+   "stop": 262.71,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-19",
+     "bar": 7013,
+     "price": 265.8514,
+     "tf": "1D",
+     "reason": "liquidity pool near price"
+    },
+    {
+     "state": "LIQUIDITY_SWEPT",
+     "date": "2026-11-19",
+     "bar": 7013,
+     "price": 265.8514,
+     "tf": "1D",
+     "reason": "swept sell-side liquidity 264.0 and closed back inside"
+    }
+   ]
+  },
+  {
+   "id": "C-JNJ-2026-11-06-9251",
+   "pb": "C",
+   "name": "Bullish trend continuation",
+   "deploy": "paper",
+   "t": "JNJ",
+   "state": "MANAGING_POSITION",
+   "stop": 263.22,
+   "target": 332.9,
+   "zone": null,
+   "log": [
+    {
+     "state": "QUALIFICATION_PENDING",
+     "date": "2026-11-09",
+     "bar": 7005,
+     "price": 280.7492,
+     "tf": "1D",
+     "reason": "checking room to target and reward-to-risk"
+    },
+    {
+     "state": "QUALIFIED",
+     "date": "2026-11-09",
+     "bar": 7005,
+     "price": 280.7492,
+     "tf": "1D",
+     "reason": "3.0R of room; target 333.34"
+    },
+    {
+     "state": "APPROVAL_PENDING",
+     "date": "2026-11-09",
+     "bar": 7005,
+     "price": 280.7492,
+     "tf": "1D",
+     "reason": "research: auto-approved for scoring"
+    },
+    {
+     "state": "ORDER_SUBMITTED",
+     "date": "2026-11-09",
+     "bar": 7005,
+     "price": 280.7492,
+     "tf": "1D",
+     "reason": "enter at the next open"
+    },
+    {
+     "state": "POSITION_OPEN",
+     "date": "2026-11-10",
+     "bar": 7006,
+     "price": 279.4256,
+     "tf": "1D",
+     "reason": "filled at the open 280.64"
+    },
+    {
+     "state": "MANAGING_POSITION",
+     "date": "2026-11-11",
+     "bar": 7007,
+     "price": 279.0574,
+     "tf": "1D",
+     "reason": "position under management"
+    }
+   ]
+  },
+  {
+   "id": "B-ABBV-2026-11-25-10865",
+   "pb": "B",
+   "name": "Bearish liquidity sweep reversal",
+   "deploy": "research",
+   "t": "ABBV",
+   "state": "LIQUIDITY_SWEPT",
+   "stop": 303.66,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-25",
+     "bar": 3496,
+     "price": 294.48,
+     "tf": "1D",
+     "reason": "liquidity pool near price"
+    },
+    {
+     "state": "LIQUIDITY_SWEPT",
+     "date": "2026-11-25",
+     "bar": 3496,
+     "price": 294.48,
+     "tf": "1D",
+     "reason": "swept buy-side liquidity 302.93 and closed back inside"
+    }
+   ]
+  },
+  {
+   "id": "D-CAT-2026-11-27-14638",
+   "pb": "D",
+   "name": "Bearish trend continuation",
+   "deploy": "research",
+   "t": "CAT",
+   "state": "RETEST_DETECTED",
+   "stop": 616.49,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-27",
+     "bar": 7018,
+     "price": 561.74,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-11-27",
+     "bar": 7018,
+     "price": 561.74,
+     "tf": "1D",
+     "reason": "pullback into premium (equilibrium 560.84)"
+    }
+   ]
+  },
+  {
+   "id": "B-PG-2026-11-25-18009",
+   "pb": "B",
+   "name": "Bearish liquidity sweep reversal",
+   "deploy": "research",
+   "t": "PG",
+   "state": "LIQUIDITY_SWEPT",
+   "stop": 174.88,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-25",
+     "bar": 7017,
+     "price": 173.23,
+     "tf": "1D",
+     "reason": "liquidity pool near price"
+    },
+    {
+     "state": "LIQUIDITY_SWEPT",
+     "date": "2026-11-25",
+     "bar": 7017,
+     "price": 173.23,
+     "tf": "1D",
+     "reason": "swept buy-side liquidity 173.59 and closed back inside"
+    }
+   ]
+  },
+  {
+   "id": "D-MS-2026-12-02-19056",
+   "pb": "D",
+   "name": "Bearish trend continuation",
+   "deploy": "research",
+   "t": "MS",
+   "state": "RETEST_DETECTED",
+   "stop": 192.58,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-12-02",
+     "bar": 7021,
+     "price": 174.79,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-12-02",
+     "bar": 7021,
+     "price": 174.79,
+     "tf": "1D",
+     "reason": "pullback into premium (equilibrium 177.29)"
+    }
+   ]
+  },
+  {
+   "id": "D-MRK-2026-11-24-21201",
+   "pb": "D",
+   "name": "Bearish trend continuation",
+   "deploy": "research",
+   "t": "MRK",
+   "state": "RETEST_DETECTED",
+   "stop": 149.75,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-24",
+     "bar": 7016,
+     "price": 141.57,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-11-24",
+     "bar": 7016,
+     "price": 141.57,
+     "tf": "1D",
+     "reason": "pullback into premium (equilibrium 140.34)"
+    }
+   ]
+  },
+  {
+   "id": "A-PM-2026-12-01-21359",
+   "pb": "A",
+   "name": "Bullish liquidity sweep reversal",
+   "deploy": "paper",
+   "t": "PM",
+   "state": "LIQUIDITY_SWEPT",
+   "stop": 178.84,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-12-01",
+     "bar": 4707,
+     "price": 179.74,
+     "tf": "1D",
+     "reason": "liquidity pool near price"
+    },
+    {
+     "state": "LIQUIDITY_SWEPT",
+     "date": "2026-12-01",
+     "bar": 4707,
+     "price": 179.74,
+     "tf": "1D",
+     "reason": "swept sell-side liquidity 179.48 and closed back inside"
+    }
+   ]
+  },
+  {
+   "id": "D-DELL-2026-12-01-23391",
+   "pb": "D",
+   "name": "Bearish trend continuation",
+   "deploy": "research",
+   "t": "DELL",
+   "state": "RETEST_DETECTED",
+   "stop": 382.74,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-12-01",
+     "bar": 1995,
+     "price": 353.01,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-12-01",
+     "bar": 1995,
+     "price": 353.01,
+     "tf": "1D",
+     "reason": "pullback into premium (equilibrium 322.01)"
+    }
+   ]
+  },
+  {
+   "id": "B-PANW-2026-11-30-24335",
+   "pb": "B",
+   "name": "Bearish liquidity sweep reversal",
+   "deploy": "research",
+   "t": "PANW",
+   "state": "LIQUIDITY_SWEPT",
+   "stop": 414.09,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-30",
+     "bar": 3610,
+     "price": 403.96,
+     "tf": "1D",
+     "reason": "liquidity pool near price"
+    },
+    {
+     "state": "LIQUIDITY_SWEPT",
+     "date": "2026-11-30",
+     "bar": 3610,
+     "price": 403.96,
+     "tf": "1D",
+     "reason": "swept buy-side liquidity 406.88 and closed back inside"
+    }
+   ]
+  },
+  {
+   "id": "A-TXN-2026-11-25-25430",
+   "pb": "A",
+   "name": "Bullish liquidity sweep reversal",
+   "deploy": "paper",
+   "t": "TXN",
+   "state": "LIQUIDITY_SWEPT",
+   "stop": 242.93,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-25",
+     "bar": 7017,
+     "price": 270.19,
+     "tf": "1D",
+     "reason": "liquidity pool near price"
+    },
+    {
+     "state": "LIQUIDITY_SWEPT",
+     "date": "2026-11-25",
+     "bar": 7017,
+     "price": 270.19,
+     "tf": "1D",
+     "reason": "swept sell-side liquidity 246.88 and closed back inside"
+    }
+   ]
+  },
+  {
+   "id": "D-TXN-2026-12-01-25943",
+   "pb": "D",
+   "name": "Bearish trend continuation",
+   "deploy": "research",
+   "t": "TXN",
+   "state": "RETEST_DETECTED",
+   "stop": 302.78,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-12-01",
+     "bar": 7020,
+     "price": 295.0,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-12-01",
+     "bar": 7020,
+     "price": 295.0,
+     "tf": "1D",
+     "reason": "pullback into premium (equilibrium 272.91)"
+    }
+   ]
+  },
+  {
+   "id": "B-LIN-2026-11-30-26106",
+   "pb": "B",
+   "name": "Bearish liquidity sweep reversal",
+   "deploy": "research",
+   "t": "LIN",
+   "state": "LIQUIDITY_SWEPT",
+   "stop": 534.86,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-30",
+     "bar": 2051,
+     "price": 530.34,
+     "tf": "1D",
+     "reason": "liquidity pool near price"
+    },
+    {
+     "state": "LIQUIDITY_SWEPT",
+     "date": "2026-11-30",
+     "bar": 2051,
+     "price": 530.34,
+     "tf": "1D",
+     "reason": "swept buy-side liquidity 533.38 and closed back inside"
+    }
+   ]
+  },
+  {
+   "id": "A-ANET-2026-11-25-26997",
+   "pb": "A",
+   "name": "Bullish liquidity sweep reversal",
+   "deploy": "paper",
+   "t": "ANET",
+   "state": "LIQUIDITY_SWEPT",
+   "stop": 153.03,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-25",
+     "bar": 3137,
+     "price": 163.99,
+     "tf": "1D",
+     "reason": "liquidity pool near price"
+    },
+    {
+     "state": "LIQUIDITY_SWEPT",
+     "date": "2026-11-25",
+     "bar": 3137,
+     "price": 163.99,
+     "tf": "1D",
+     "reason": "swept sell-side liquidity 154.74 and closed back inside"
+    }
+   ]
+  },
+  {
+   "id": "A-SNDK-2026-11-25-27234",
+   "pb": "A",
+   "name": "Bullish liquidity sweep reversal",
+   "deploy": "paper",
+   "t": "SNDK",
+   "state": "LIQUIDITY_SWEPT",
+   "stop": 65.76,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-25",
+     "bar": 442,
+     "price": 73.61,
+     "tf": "1D",
+     "reason": "liquidity pool near price"
+    },
+    {
+     "state": "LIQUIDITY_SWEPT",
+     "date": "2026-11-25",
+     "bar": 442,
+     "price": 73.61,
+     "tf": "1D",
+     "reason": "swept sell-side liquidity 69.82 and closed back inside"
+    }
+   ]
+  },
+  {
+   "id": "D-SNDK-2026-12-01-27248",
+   "pb": "D",
+   "name": "Bearish trend continuation",
+   "deploy": "research",
+   "t": "SNDK",
+   "state": "RETEST_DETECTED",
+   "stop": 107.08,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-12-01",
+     "bar": 445,
+     "price": 93.87,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-12-01",
+     "bar": 445,
+     "price": 93.87,
+     "tf": "1D",
+     "reason": "pullback into premium (equilibrium 86.43)"
+    }
+   ]
+  },
+  {
+   "id": "D-SPY-2026-11-27-27877",
+   "pb": "D",
+   "name": "Bearish trend continuation",
+   "deploy": "research",
+   "t": "SPY",
+   "state": "RETEST_DETECTED",
+   "stop": 764.75,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-27",
+     "bar": 7018,
+     "price": 728.32,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-11-27",
+     "bar": 7018,
+     "price": 728.32,
+     "tf": "1D",
+     "reason": "pullback into premium (equilibrium 724.89)"
+    }
+   ]
+  },
+  {
+   "id": "D-QQQ-2026-11-27-28542",
+   "pb": "D",
+   "name": "Bearish trend continuation",
+   "deploy": "research",
+   "t": "QQQ",
+   "state": "RETEST_DETECTED",
+   "stop": 678.82,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-27",
+     "bar": 6973,
+     "price": 650.99,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-11-27",
+     "bar": 6973,
+     "price": 650.99,
+     "tf": "1D",
+     "reason": "pullback into premium (equilibrium 641.36)"
+    }
+   ]
+  },
+  {
+   "id": "D-IWM-2026-11-27-29215",
+   "pb": "D",
+   "name": "Bearish trend continuation",
+   "deploy": "research",
+   "t": "IWM",
+   "state": "RETEST_DETECTED",
+   "stop": 286.8,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-27",
+     "bar": 6665,
+     "price": 273.79,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-11-27",
+     "bar": 6665,
+     "price": 273.79,
+     "tf": "1D",
+     "reason": "pullback into premium (equilibrium 271.25)"
+    }
+   ]
+  },
+  {
+   "id": "D-DIA-2026-11-25-29882",
+   "pb": "D",
+   "name": "Bearish trend continuation",
+   "deploy": "research",
+   "t": "DIA",
+   "state": "RETEST_DETECTED",
+   "stop": 527.41,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-25",
+     "bar": 7017,
+     "price": 501.27,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-11-25",
+     "bar": 7017,
+     "price": 501.27,
+     "tf": "1D",
+     "reason": "pullback into premium (equilibrium 502.93)"
+    }
+   ]
+  },
+  {
+   "id": "D-XLK-2026-11-27-30590",
+   "pb": "D",
+   "name": "Bearish trend continuation",
+   "deploy": "research",
+   "t": "XLK",
+   "state": "RETEST_DETECTED",
+   "stop": 170.07,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-27",
+     "bar": 7018,
+     "price": 160.15,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-11-27",
+     "bar": 7018,
+     "price": 160.15,
+     "tf": "1D",
+     "reason": "pullback into premium (equilibrium 158.7)"
+    }
+   ]
+  },
+  {
+   "id": "D-XLY-2026-11-25-31480",
+   "pb": "D",
+   "name": "Bearish trend continuation",
+   "deploy": "research",
+   "t": "XLY",
+   "state": "RETEST_DETECTED",
+   "stop": 122.51,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-25",
+     "bar": 7017,
+     "price": 117.49,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-11-25",
+     "bar": 7017,
+     "price": 117.49,
+     "tf": "1D",
+     "reason": "pullback into premium (equilibrium 117.12)"
+    }
+   ]
+  },
+  {
+   "id": "D-XLI-2026-11-27-33583",
+   "pb": "D",
+   "name": "Bearish trend continuation",
+   "deploy": "research",
+   "t": "XLI",
+   "state": "RETEST_DETECTED",
+   "stop": 172.0,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-27",
+     "bar": 7018,
+     "price": 165.56,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-11-27",
+     "bar": 7018,
+     "price": 165.56,
+     "tf": "1D",
+     "reason": "pullback into premium (equilibrium 163.65)"
+    }
+   ]
+  },
+  {
+   "id": "D-XLE-2026-11-30-34277",
+   "pb": "D",
+   "name": "Bearish trend continuation",
+   "deploy": "research",
+   "t": "XLE",
+   "state": "RETEST_DETECTED",
+   "stop": 65.1,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-30",
+     "bar": 7019,
+     "price": 62.22,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-11-30",
+     "bar": 7019,
+     "price": 62.22,
+     "tf": "1D",
+     "reason": "pullback into premium (equilibrium 62.26)"
+    }
+   ]
+  },
+  {
+   "id": "B-XLP-2026-11-16-34686",
+   "pb": "B",
+   "name": "Bearish liquidity sweep reversal",
+   "deploy": "research",
+   "t": "XLP",
+   "state": "LIQUIDITY_SWEPT",
+   "stop": 93.65,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-16",
+     "bar": 7010,
+     "price": 92.6,
+     "tf": "1D",
+     "reason": "liquidity pool near price"
+    },
+    {
+     "state": "LIQUIDITY_SWEPT",
+     "date": "2026-11-16",
+     "bar": 7010,
+     "price": 92.6,
+     "tf": "1D",
+     "reason": "swept buy-side liquidity 93.4 and closed back inside"
+    }
+   ]
+  },
+  {
+   "id": "A-XLU-2026-11-20-35221",
+   "pb": "A",
+   "name": "Bullish liquidity sweep reversal",
+   "deploy": "paper",
+   "t": "XLU",
+   "state": "LIQUIDITY_SWEPT",
+   "stop": 42.57,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-20",
+     "bar": 7014,
+     "price": 42.69,
+     "tf": "1D",
+     "reason": "liquidity pool near price"
+    },
+    {
+     "state": "LIQUIDITY_SWEPT",
+     "date": "2026-11-20",
+     "bar": 7014,
+     "price": 42.69,
+     "tf": "1D",
+     "reason": "swept sell-side liquidity 42.63 and closed back inside"
+    }
+   ]
+  },
+  {
+   "id": "B-XLB-2026-11-02-36145",
+   "pb": "B",
+   "name": "Bearish liquidity sweep reversal",
+   "deploy": "research",
+   "t": "XLB",
+   "state": "WAITING_FOR_RETEST",
+   "stop": 54.1,
+   "target": null,
+   "zone": [
+    53.0,
+    52.53
+   ],
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-02",
+     "bar": 7000,
+     "price": 53.67,
+     "tf": "1D",
+     "reason": "liquidity pool near price"
+    },
+    {
+     "state": "LIQUIDITY_SWEPT",
+     "date": "2026-11-02",
+     "bar": 7000,
+     "price": 53.67,
+     "tf": "1D",
+     "reason": "swept buy-side liquidity 53.94 and closed back inside"
+    },
+    {
+     "state": "STRUCTURE_CONFIRMED",
+     "date": "2026-11-16",
+     "bar": 7010,
+     "price": 51.47,
+     "tf": "1D",
+     "reason": "bearish CHoCH through 51.55 after displacement"
+    },
+    {
+     "state": "WAITING_FOR_RETEST",
+     "date": "2026-11-16",
+     "bar": 7010,
+     "price": 51.47,
+     "tf": "1D",
+     "reason": "wait for a retest of the FVG 52.53-53.0"
+    }
+   ]
+  },
+  {
+   "id": "A-NBIS-2026-11-25-36860",
+   "pb": "A",
+   "name": "Bullish liquidity sweep reversal",
+   "deploy": "paper",
+   "t": "NBIS",
+   "state": "LIQUIDITY_SWEPT",
+   "stop": 73.83,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-25",
+     "bar": 3789,
+     "price": 84.99,
+     "tf": "1D",
+     "reason": "liquidity pool near price"
+    },
+    {
+     "state": "LIQUIDITY_SWEPT",
+     "date": "2026-11-25",
+     "bar": 3789,
+     "price": 84.99,
+     "tf": "1D",
+     "reason": "swept sell-side liquidity 79.69 and closed back inside"
+    }
+   ]
+  },
+  {
+   "id": "D-NBIS-2026-12-01-37089",
+   "pb": "D",
+   "name": "Bearish trend continuation",
+   "deploy": "research",
+   "t": "NBIS",
+   "state": "RETEST_DETECTED",
+   "stop": 116.82,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-12-01",
+     "bar": 3792,
+     "price": 103.64,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-12-01",
+     "bar": 3792,
+     "price": 103.64,
+     "tf": "1D",
+     "reason": "pullback into premium (equilibrium 95.39)"
+    }
+   ]
+  },
+  {
+   "id": "A-CRWV-2026-11-20-37235",
+   "pb": "A",
+   "name": "Bullish liquidity sweep reversal",
+   "deploy": "paper",
+   "t": "CRWV",
+   "state": "LIQUIDITY_SWEPT",
+   "stop": 38.64,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-20",
+     "bar": 415,
+     "price": 39.51,
+     "tf": "1D",
+     "reason": "liquidity pool near price"
+    },
+    {
+     "state": "LIQUIDITY_SWEPT",
+     "date": "2026-11-20",
+     "bar": 415,
+     "price": 39.51,
+     "tf": "1D",
+     "reason": "swept sell-side liquidity 39.5 and closed back inside"
+    }
+   ]
+  },
+  {
+   "id": "D-CRWV-2026-12-01-37245",
+   "pb": "D",
+   "name": "Bearish trend continuation",
+   "deploy": "research",
+   "t": "CRWV",
+   "state": "RETEST_DETECTED",
+   "stop": 53.56,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-12-01",
+     "bar": 421,
+     "price": 51.03,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-12-01",
+     "bar": 421,
+     "price": 51.03,
+     "tf": "1D",
+     "reason": "pullback into premium (equilibrium 45.13)"
+    }
+   ]
+  },
+  {
+   "id": "D-TSM-2026-11-27-37909",
+   "pb": "D",
+   "name": "Bearish trend continuation",
+   "deploy": "research",
+   "t": "TSM",
+   "state": "RETEST_DETECTED",
+   "stop": 389.3,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-27",
+     "bar": 7018,
+     "price": 353.34,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-11-27",
+     "bar": 7018,
+     "price": 353.34,
+     "tf": "1D",
+     "reason": "pullback into premium (equilibrium 352.69)"
+    }
+   ]
+  },
+  {
+   "id": "D-SMCI-2026-12-01-38411",
+   "pb": "D",
+   "name": "Bearish trend continuation",
+   "deploy": "research",
+   "t": "SMCI",
+   "state": "RETEST_DETECTED",
+   "stop": 26.6,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-12-01",
+     "bar": 4950,
+     "price": 25.625,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-12-01",
+     "bar": 4950,
+     "price": 25.625,
+     "tf": "1D",
+     "reason": "pullback into premium (equilibrium 23.7)"
+    }
+   ]
+  },
+  {
+   "id": "A-CORZ-2026-11-25-38700",
+   "pb": "A",
+   "name": "Bullish liquidity sweep reversal",
+   "deploy": "paper",
+   "t": "CORZ",
+   "state": "LIQUIDITY_SWEPT",
+   "stop": 9.82,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-25",
+     "bar": 713,
+     "price": 10.82,
+     "tf": "1D",
+     "reason": "liquidity pool near price"
+    },
+    {
+     "state": "LIQUIDITY_SWEPT",
+     "date": "2026-11-25",
+     "bar": 713,
+     "price": 10.82,
+     "tf": "1D",
+     "reason": "swept sell-side liquidity 10.4 and closed back inside"
+    }
+   ]
+  },
+  {
+   "id": "B-CORZ-2026-11-19-38713",
+   "pb": "B",
+   "name": "Bearish liquidity sweep reversal",
+   "deploy": "research",
+   "t": "CORZ",
+   "state": "LIQUIDITY_SWEPT",
+   "stop": 15.12,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-19",
+     "bar": 709,
+     "price": 13.36,
+     "tf": "1D",
+     "reason": "liquidity pool near price"
+    },
+    {
+     "state": "LIQUIDITY_SWEPT",
+     "date": "2026-11-19",
+     "bar": 709,
+     "price": 13.36,
+     "tf": "1D",
+     "reason": "swept buy-side liquidity 14.8 and closed back inside"
+    }
+   ]
+  },
+  {
+   "id": "D-CORZ-2026-12-01-38735",
+   "pb": "D",
+   "name": "Bearish trend continuation",
+   "deploy": "research",
+   "t": "CORZ",
+   "state": "RETEST_DETECTED",
+   "stop": 15.12,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-12-01",
+     "bar": 716,
+     "price": 12.63,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-12-01",
+     "bar": 716,
+     "price": 12.63,
+     "tf": "1D",
+     "reason": "pullback into premium (equilibrium 12.47)"
+    }
+   ]
+  },
+  {
+   "id": "B-APLD-2026-12-01-38826",
+   "pb": "B",
+   "name": "Bearish liquidity sweep reversal",
+   "deploy": "research",
+   "t": "APLD",
+   "state": "LIQUIDITY_SWEPT",
+   "stop": 16.08,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-12-01",
+     "bar": 4118,
+     "price": 15.29,
+     "tf": "1D",
+     "reason": "liquidity pool near price"
+    },
+    {
+     "state": "LIQUIDITY_SWEPT",
+     "date": "2026-12-01",
+     "bar": 4118,
+     "price": 15.29,
+     "tf": "1D",
+     "reason": "swept buy-side liquidity 15.69 and closed back inside"
+    }
+   ]
+  },
+  {
+   "id": "D-APLD-2026-12-01-38964",
+   "pb": "D",
+   "name": "Bearish trend continuation",
+   "deploy": "research",
+   "t": "APLD",
+   "state": "RETEST_DETECTED",
+   "stop": 15.88,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-12-01",
+     "bar": 4118,
+     "price": 15.29,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-12-01",
+     "bar": 4118,
+     "price": 15.29,
+     "tf": "1D",
+     "reason": "pullback into premium (equilibrium 13.24)"
+    }
+   ]
+  },
+  {
+   "id": "A-OKLO-2026-11-25-39012",
+   "pb": "A",
+   "name": "Bullish liquidity sweep reversal",
+   "deploy": "paper",
+   "t": "OKLO",
+   "state": "LIQUIDITY_SWEPT",
+   "stop": 17.04,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-11-25",
+     "bar": 1353,
+     "price": 19.47,
+     "tf": "1D",
+     "reason": "liquidity pool near price"
+    },
+    {
+     "state": "LIQUIDITY_SWEPT",
+     "date": "2026-11-25",
+     "bar": 1353,
+     "price": 19.47,
+     "tf": "1D",
+     "reason": "swept sell-side liquidity 17.42 and closed back inside"
+    }
+   ]
+  },
+  {
+   "id": "D-OKLO-2026-12-01-39099",
+   "pb": "D",
+   "name": "Bearish trend continuation",
+   "deploy": "research",
+   "t": "OKLO",
+   "state": "RETEST_DETECTED",
+   "stop": 27.92,
+   "target": null,
+   "zone": null,
+   "log": [
+    {
+     "state": "WATCHING",
+     "date": "2026-12-01",
+     "bar": 1356,
+     "price": 23.06,
+     "tf": "1D",
+     "reason": "weekly and daily structure aligned"
+    },
+    {
+     "state": "RETEST_DETECTED",
+     "date": "2026-12-01",
+     "bar": 1356,
+     "price": 23.06,
+     "tf": "1D",
+     "reason": "pullback into premium (equilibrium 22.5)"
+    }
+   ]
+  }
+ ]
+}
