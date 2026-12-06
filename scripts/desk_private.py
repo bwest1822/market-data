@@ -206,6 +206,13 @@ def main():
     vr = [p.get('vol_regime') for k, p in op.items() if k != '_hedges' and p.get('vol_regime')]
     out['options_read'] = (f"Volatility high on {sum(1 for v in vr if v == 'high')} of {len(vr)} names: long options are expensive (they lost in testing in this regime)."
                            if vr else 'Options plan runs once the hourly update starts.')
+    # Options positioning per ticker for the private chart PDF (Tradier data: private desk only, never the group brief).
+    ojp = os.path.join(ROOT, 'data', 'options.json')
+    if os.path.exists(ojp):
+        oj = json.load(open(ojp))
+        keep = ('spot', 'gex', 'call_wall', 'put_wall', 'em_hi', 'em_lo')
+        out['gex'] = {'asof': oj.get('fetched'), 'tickers': {t: {k: v.get(k) for k in keep} | {'iv': ((v.get('expiries') or {}).get('swing') or {}).get('atm_iv')}
+                                                         for t, v in (oj.get('tickers') or {}).items()}}
     json.dump(out, open(a.out, 'w'), indent=1)
     print(json.dumps({k: out[k] for k in ('generated', 'live', 'desk')}), len(hold), 'holdings', len(st), 'setups')
 
