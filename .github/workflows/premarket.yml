@@ -1,12 +1,7 @@
 name: Pre-market snapshot
 on:
+  # Started on time by the TradeOS scheduler in Supabase (tradeos.schedule, Central time); run by hand from the Actions tab.
   workflow_dispatch:
-  schedule:
-    - cron: '35 13 * * 1-5'   # ~7:35 AM Central in winter (GitHub cron can run late; the morning brief also starts this on demand)
-    # Hourly snapshots ahead of the desk updates (9 AM-2 PM Central): winter = 7:45 AM ... 1:45 PM CT.
-    - cron: '45 13-19 * * 1-5'
-    # Just after the close, for the close recap (3:02 PM CT in winter; the 20:02 UTC run covers summer time).
-    - cron: '2 20,21 * * 1-5'
 permissions:
   contents: write
 jobs:

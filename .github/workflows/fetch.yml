@@ -1,9 +1,6 @@
 name: Fetch daily prices
 on:
-  schedule:
-    # after the US close; Tiingo free = 50 requests/hour, so two batches an hour apart (UTC times)
-    - cron: '45 22 * * 1-5'   # batch 0
-    - cron: '50 23 * * 1-5'   # batch 1
+  # Started on time by the TradeOS scheduler in Supabase (tradeos.schedule, Central time); run by hand from the Actions tab.
   workflow_dispatch:
     inputs:
       batch: {description: 'Batch number (0 or 1)', default: '0'}
