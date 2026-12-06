@@ -206,6 +206,22 @@ def main():
     vr = [p.get('vol_regime') for k, p in op.items() if k != '_hedges' and p.get('vol_regime')]
     out['options_read'] = (f"Volatility high on {sum(1 for v in vr if v == 'high')} of {len(vr)} names: long options are expensive (they lost in testing in this regime)."
                            if vr else 'Options plan runs once the hourly update starts.')
+    # Scanner reference for the whole universe (one row per ticker): last close, 20-day high/low, 50/200-day SMA, ATR%.
+    sref = {}
+    for fn in sorted(os.listdir(os.path.join(ROOT, 'data'))):
+        if not fn.endswith('.csv') or fn.startswith('iv_'):
+            continue
+        try:
+            rows = list(csv.DictReader(open(os.path.join(ROOT, 'data', fn))))[-260:]
+            hh = [float(r['high']) for r in rows]; ll = [float(r['low']) for r in rows]; cc = [float(r['close']) for r in rows]
+            if len(cc) < 60:
+                continue
+            tr = [max(hh[i] - ll[i], abs(hh[i] - cc[i - 1]), abs(ll[i] - cc[i - 1])) for i in range(len(cc) - 14, len(cc))]
+            sref[fn[:-4]] = [r2(cc[-1]), r2(max(hh[-20:])), r2(min(ll[-20:])), r2(sum(cc[-50:]) / 50), r2(sum(cc[-200:]) / 200) if len(cc) >= 200 else None,
+                             round(100 * sum(tr) / 14 / cc[-1], 2), rows[-1]['date']]
+        except Exception:
+            continue
+    out['scan_ref'] = {'cols': ['close', 'hi20', 'lo20', 'sma50', 'sma200', 'atr_pct', 'date'], 'tickers': sref}
     # Options positioning per ticker for the private chart PDF (Tradier data: private desk only, never the group brief).
     ojp = os.path.join(ROOT, 'data', 'options.json')
     if os.path.exists(ojp):
