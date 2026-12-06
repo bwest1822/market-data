@@ -163,7 +163,7 @@
     const m = diffs.reduce((a, v) => a + v, 0) / n, sd = Math.sqrt(diffs.reduce((a, v) => a + (v - m) ** 2, 0) / (n - 1)) || 1e-12;
     return { edge: m, t: m / (sd / Math.sqrt(n)), n };
   }
-  function curve(T, pts = 120) { const s = [...T].sort((a, b) => a.out < b.out ? -1 : 1); let c = 0; const o = s.map(t => [t.out, (c += t.R)]);
+  function curve(T, pts = 120) { const s = [...T].sort((a, b) => a.out < b.out ? -1 : 1); let c = 0; const o = s.map(t => [t.out, Math.round(100 * (c += t.R)) / 100]);
     if (o.length <= pts) return o; const step = o.length / pts, r = []; for (let i = 0; i < pts; i++) r.push(o[Math.floor(i * step)]); r.push(o[o.length - 1]); return r; }
   function funnel(map, R, opt = {}) {
     const cost = opt.cost == null ? DEFAULT_COST : +opt.cost, trials = Math.max(1, opt.trials || 10);

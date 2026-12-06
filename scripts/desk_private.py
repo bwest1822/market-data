@@ -229,6 +229,11 @@ def main():
         keep = ('spot', 'gex', 'call_wall', 'put_wall', 'em_hi', 'em_lo')
         out['gex'] = {'asof': oj.get('fetched'), 'tickers': {t: {k: v.get(k) for k in keep} | {'iv': ((v.get('expiries') or {}).get('swing') or {}).get('atm_iv')}
                                                          for t, v in (oj.get('tickers') or {}).items()}}
+    # Strategy bank from the nightly factory (scripts/factory.js): funnel counts, approved strategies, near misses.
+    sbp = os.path.join(ROOT, 'data', 'strategy_bank.json')
+    if os.path.exists(sbp):
+        sb = json.load(open(sbp))
+        out['strategy_bank'] = {k: sb.get(k) for k in ('generated', 'data_through', 'universe', 'bars', 'cost_pct_round_trip', 'trials', 'funnel', 'approved', 'near')}
     json.dump(out, open(a.out, 'w'), indent=1)
     print(json.dumps({k: out[k] for k in ('generated', 'live', 'desk')}), len(hold), 'holdings', len(st), 'setups')
 
