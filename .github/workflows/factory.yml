@@ -1,0 +1,21 @@
+name: Strategy factory
+on:
+  # Started nightly by the TradeOS scheduler in Supabase (tradeos.schedule, Central time); run by hand from the Actions tab.
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  factory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '20'}
+      - name: Test every strategy variation through the approval funnel
+        run: node scripts/factory.js
+      - name: Commit
+        run: |
+          git config user.name "market-data-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/strategy_bank.json
+          git diff --cached --quiet || (git commit -m "strategy bank $(date -u +%F)" && git pull --rebase -q && git push)
