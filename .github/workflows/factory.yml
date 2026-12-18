@@ -14,8 +14,16 @@ jobs:
         with: {node-version: '20'}
       - name: Test every strategy variation through the approval funnel
         run: node scripts/factory.js
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Book B (options, buy vs sell premium) on real VIX history
+        continue-on-error: true   # never block the strategy bank
+        run: |
+          curl -fsSL -o data/VIX.csv.new https://raw.githubusercontent.com/datasets/finance-vix/main/data/vix-daily.csv && mv data/VIX.csv.new data/VIX.csv || rm -f data/VIX.csv.new
+          python scripts/book_b.py backtest
       - name: Commit
         run: |
           git config user.name "market-data-bot"; git config user.email "actions@users.noreply.github.com"
           git add data/strategy_bank.json
+          for f in data/book_b_stats.json data/VIX.csv; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet || (git commit -m "strategy bank $(date -u +%F)" && git pull --rebase -q && git push)

@@ -18,9 +18,13 @@ jobs:
         continue-on-error: true   # an options hiccup must never block the price snapshot
         env: {TRADIER_TOKEN: '${{ secrets.TRADIER_TOKEN }}', TRADIER_BASE: '${{ vars.TRADIER_BASE }}'}
         run: python scripts/options.py
+      - name: Intraday 5-minute bars for SPY/QQQ (archive for intraday backtests)
+        continue-on-error: true   # never block the snapshot
+        env: {TRADIER_TOKEN: '${{ secrets.TRADIER_TOKEN }}', TRADIER_BASE: '${{ vars.TRADIER_BASE }}'}
+        run: python scripts/intraday_archive.py SPY QQQ
       - name: Commit
         run: |
           git config user.name "market-data-bot"; git config user.email "actions@users.noreply.github.com"
           git add data/premarket.json
-          for f in data/options.json data/iv_history.csv; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in data/options.json data/iv_history.csv data/intraday; do if [ -e "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet || (git commit -m "pre-market snapshot $(date -u +%FT%H:%MZ)" && git pull --rebase -q && git push)
