@@ -1,0 +1,4 @@
+# Private or generated outputs: never commit
+data/options_plan.json
+__pycache__/
+*.pyc
