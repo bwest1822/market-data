@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 data/book_b_live.json
 data/book_b_trades.csv
+.private/
