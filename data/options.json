@@ -1,5 +1,5 @@
 {
-"fetched": "2026-12-24T19:46:17Z",
+"fetched": "2026-12-24T21:02:29Z",
 "source": "https://api.tradier.com/v1",
 "calls": 112,
 "tickers": {
@@ -5109,7 +5109,7 @@
 },
 "OKLO": {
 "spot": 20.72,
-"quote_time": 1798135800001,
+"quote_time": 1798146000000,
 "expiries": {
 "near": {
 "exp": "2026-12-31",
@@ -8319,7 +8319,7 @@
 },
 "ORCL": {
 "spot": 120.04,
-"quote_time": 1798135800001,
+"quote_time": 1798146000000,
 "expiries": {
 "near": {
 "exp": "2026-12-31",
@@ -11012,7 +11012,7 @@
 },
 "SPY": {
 "spot": 740.23,
-"quote_time": 1798135800000,
+"quote_time": 1798144200000,
 "expiries": {
 "near": {
 "exp": "2026-12-29",
@@ -19917,7 +19917,7 @@
 },
 "IWM": {
 "spot": 268.07,
-"quote_time": 1798135800003,
+"quote_time": 1798144200003,
 "expiries": {
 "near": {
 "exp": "2026-12-29",
@@ -27673,7 +27673,7 @@
 },
 "KO": {
 "spot": 94.07,
-"quote_time": 1798135800001,
+"quote_time": 1798146000000,
 "expiries": {
 "near": {
 "exp": "2026-12-31",
@@ -28853,7 +28853,7 @@
 },
 "HD": {
 "spot": 332.4,
-"quote_time": 1798135800001,
+"quote_time": 1798146000001,
 "expiries": {
 "near": {
 "exp": "2026-12-31",
@@ -30237,7 +30237,7 @@
 },
 "RTX": {
 "spot": 211.38,
-"quote_time": 1798135800000,
+"quote_time": 1798146000000,
 "expiries": {
 "near": {
 "exp": "2026-12-31",
