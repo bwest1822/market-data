@@ -1,726 +1,26 @@
 {
-"fetched": "2026-12-28T21:02:17Z",
+"fetched": "2026-12-29T13:35:14Z",
 "source": "Tiingo IEX (free, IEX exchange only)",
 "n": 80,
 "quotes": {
-"META": {
-"last": 728.94,
-"prev": 736.89,
-"chg": -1.08,
-"bid": null,
-"ask": null,
-"vol": 325184.0,
-"ts": "2026-12-28T16:00:03.335711799-05:00",
-"quote_ts": null
-},
-"ABBV": {
-"last": 293.19,
-"prev": 292.62,
-"chg": 0.19,
-"bid": null,
-"ask": null,
-"vol": 73646.0,
-"ts": "2026-12-28T16:00:04.387889525-05:00",
-"quote_ts": null
-},
-"XLB": {
-"last": 49.87,
-"prev": 49.73,
-"chg": 0.28,
-"bid": null,
-"ask": null,
-"vol": 439729.0,
-"ts": "2026-12-28T16:00:01.103429557-05:00",
-"quote_ts": null
-},
-"XLP": {
-"last": 89.265,
-"prev": 89.01,
-"chg": 0.29,
-"bid": null,
-"ask": null,
-"vol": 485665.0,
-"ts": "2026-12-28T16:00:04.246633779-05:00",
-"quote_ts": null
-},
-"TSM": {
-"last": 348.08,
-"prev": 348.11,
-"chg": -0.01,
-"bid": null,
-"ask": null,
-"vol": 312196.0,
-"ts": "2026-12-28T16:00:02.124773535-05:00",
-"quote_ts": null
-},
-"TSLA": {
-"last": 385.85,
-"prev": 393.52,
-"chg": -1.95,
-"bid": null,
-"ask": null,
-"vol": 391013.0,
-"ts": "2026-12-28T16:00:02.193757047-05:00",
-"quote_ts": null
-},
-"GLD": {
-"last": 329.055,
-"prev": 332.44,
-"chg": -1.02,
-"bid": null,
-"ask": null,
-"vol": 74764.0,
-"ts": "2026-12-28T16:00:03.759709789-05:00",
-"quote_ts": null
-},
-"HYG": {
-"last": 76.295,
-"prev": 76.37,
-"chg": -0.1,
-"bid": null,
-"ask": null,
-"vol": 961544.0,
-"ts": "2026-12-28T16:00:02.525658731-05:00",
-"quote_ts": null
-},
-"VIXY": {
-"last": 16.925,
-"prev": 17.51,
-"chg": -3.34,
-"bid": null,
-"ask": null,
-"vol": 71703.0,
-"ts": "2026-12-28T16:00:14.691642494-05:00",
-"quote_ts": null
-},
-"QQQ": {
-"last": 679.12,
-"prev": 680.84,
-"chg": -0.25,
-"bid": null,
-"ask": null,
-"vol": 219297.0,
-"ts": "2026-12-28T16:02:16.933175355-05:00",
-"quote_ts": null
-},
-"OKLO": {
-"last": 20.43,
-"prev": 20.72,
-"chg": -1.4,
-"bid": null,
-"ask": null,
-"vol": 195305.0,
-"ts": "2026-12-28T16:00:02.801733552-05:00",
-"quote_ts": null
-},
-"XLK": {
-"last": 167.365,
-"prev": 167.56,
-"chg": -0.12,
-"bid": null,
-"ask": null,
-"vol": 267355.0,
-"ts": "2026-12-28T16:00:04.068725244-05:00",
-"quote_ts": null
-},
-"IWM": {
-"last": 267.265,
-"prev": 268.07,
-"chg": -0.3,
-"bid": null,
-"ask": null,
-"vol": 406862.0,
-"ts": "2026-12-28T16:02:17.028465630-05:00",
-"quote_ts": null
-},
-"MSFT": {
-"last": 463.73,
-"prev": 466.63,
-"chg": -0.62,
-"bid": null,
-"ask": null,
-"vol": 229194.0,
-"ts": "2026-12-28T16:00:02.306693176-05:00",
-"quote_ts": null
-},
-"CAT": {
-"last": 586.22,
-"prev": 588.78,
-"chg": -0.43,
-"bid": null,
-"ask": null,
-"vol": 56320.0,
-"ts": "2026-12-28T16:00:04.122966369-05:00",
-"quote_ts": null
-},
-"XLY": {
-"last": 118.525,
-"prev": 119.01,
-"chg": -0.41,
-"bid": null,
-"ask": null,
-"vol": 149607.0,
-"ts": "2026-12-28T16:00:02.025816386-05:00",
-"quote_ts": null
-},
-"PLTR": {
-"last": 206.89,
-"prev": 208.16,
-"chg": -0.61,
-"bid": null,
-"ask": null,
-"vol": 352728.0,
-"ts": "2026-12-28T16:00:01.426641158-05:00",
-"quote_ts": null
-},
-"CSCO": {
-"last": 132.21,
-"prev": 133.23,
-"chg": -0.77,
-"bid": null,
-"ask": null,
-"vol": 272342.0,
-"ts": "2026-12-28T16:00:01.100087103-05:00",
-"quote_ts": null
-},
-"APLD": {
-"last": 11.935,
-"prev": 11.76,
-"chg": 1.49,
-"bid": null,
-"ask": null,
-"vol": 760123.0,
-"ts": "2026-12-28T16:00:02.323719935-05:00",
-"quote_ts": null
-},
-"TLT": {
-"last": 79.69,
-"prev": 79.67,
-"chg": 0.03,
-"bid": null,
-"ask": null,
-"vol": 705582.0,
-"ts": "2026-12-28T16:01:40.000407647-05:00",
-"quote_ts": null
-},
-"LLY": {
-"last": 1345.6,
-"prev": 1349.81,
-"chg": -0.31,
-"bid": null,
-"ask": null,
-"vol": 37022.0,
-"ts": "2026-12-28T16:00:04.172889416-05:00",
-"quote_ts": null
-},
-"AAPL": {
-"last": 343.905,
-"prev": 345.67,
-"chg": -0.51,
-"bid": null,
-"ask": null,
-"vol": 572656.0,
-"ts": "2026-12-28T16:00:02.896618068-05:00",
-"quote_ts": null
-},
-"AMD": {
-"last": 484.23,
-"prev": 481.1,
-"chg": 0.65,
-"bid": null,
-"ask": null,
-"vol": 270694.0,
-"ts": "2026-12-28T16:00:02.209711429-05:00",
-"quote_ts": null
-},
-"PG": {
-"last": 175.355,
-"prev": 176.49,
-"chg": -0.64,
-"bid": null,
-"ask": null,
-"vol": 329121.0,
-"ts": "2026-12-28T16:00:02.991845742-05:00",
-"quote_ts": null
-},
-"GOOGL": {
-"last": 290.14,
-"prev": 292.91,
-"chg": -0.95,
-"bid": null,
-"ask": null,
-"vol": 489005.0,
-"ts": "2026-12-28T16:00:01.563627728-05:00",
-"quote_ts": null
-},
-"XOM": {
-"last": 161.39,
-"prev": 160.16,
-"chg": 0.77,
-"bid": null,
-"ask": null,
-"vol": 331146.0,
-"ts": "2026-12-28T16:02:00.392774597-05:00",
-"quote_ts": null
-},
-"AXP": {
-"last": 306.845,
-"prev": 306.66,
-"chg": 0.06,
-"bid": null,
-"ask": null,
-"vol": 43946.0,
-"ts": "2026-12-28T16:00:04.686695750-05:00",
-"quote_ts": null
-},
-"AMAT": {
-"last": 303.9,
-"prev": 297.52,
-"chg": 2.14,
-"bid": null,
-"ask": null,
-"vol": 218442.0,
-"ts": "2026-12-28T16:00:02.626647723-05:00",
-"quote_ts": null
-},
-"CRWV": {
-"last": 57.775,
-"prev": 57.05,
-"chg": 1.27,
-"bid": null,
-"ask": null,
-"vol": 665828.0,
-"ts": "2026-12-28T16:00:04.988685176-05:00",
-"quote_ts": null
-},
-"NBIS": {
-"last": 93.89,
-"prev": 95.17,
-"chg": -1.34,
-"bid": null,
-"ask": null,
-"vol": 275857.0,
-"ts": "2026-12-28T16:00:04.064738321-05:00",
-"quote_ts": null
-},
-"UNH": {
-"last": 355.13,
-"prev": 350.35,
-"chg": 1.36,
-"bid": null,
-"ask": null,
-"vol": 145131.0,
-"ts": "2026-12-28T16:00:04.227759815-05:00",
-"quote_ts": null
-},
-"INTC": {
-"last": 58.42,
-"prev": 57.07,
-"chg": 2.37,
-"bid": null,
-"ask": null,
-"vol": 1900845.0,
-"ts": "2026-12-28T16:00:02.156863403-05:00",
-"quote_ts": null
-},
-"DIA": {
-"last": 504.085,
-"prev": 504.53,
-"chg": -0.09,
-"bid": null,
-"ask": null,
-"vol": 15339.0,
-"ts": "2026-12-28T16:02:16.765865595-05:00",
-"quote_ts": null
-},
-"SPCX": {
-"last": 154.42,
-"prev": 155.15,
-"chg": -0.47,
-"bid": null,
-"ask": null,
-"vol": 2702062.0,
-"ts": "2026-12-28T16:00:05.153775890-05:00",
-"quote_ts": null
-},
-"IREN": {
-"last": 13.98,
-"prev": 13.74,
-"chg": 1.75,
-"bid": null,
-"ask": null,
-"vol": 1705055.0,
-"ts": "2026-12-28T16:00:04.210628621-05:00",
-"quote_ts": null
-},
-"UUP": {
-"last": 29.775,
-"prev": 29.68,
-"chg": 0.32,
-"bid": null,
-"ask": null,
-"vol": 46630.0,
-"ts": "2026-12-28T16:00:07.243482299-05:00",
-"quote_ts": null
-},
-"AVGO": {
-"last": 404.13,
-"prev": 398.38,
-"chg": 1.44,
-"bid": null,
-"ask": null,
-"vol": 296899.0,
-"ts": "2026-12-28T16:00:02.639622481-05:00",
-"quote_ts": null
-},
-"GS": {
-"last": 817.4,
-"prev": 819.19,
-"chg": -0.22,
-"bid": null,
-"ask": null,
-"vol": 21460.0,
-"ts": "2026-12-28T16:00:05.192910845-05:00",
-"quote_ts": null
-},
-"MS": {
-"last": 167.89,
-"prev": 168.66,
-"chg": -0.46,
-"bid": null,
-"ask": null,
-"vol": 86102.0,
-"ts": "2026-12-28T16:00:02.463759318-05:00",
-"quote_ts": null
-},
-"HD": {
-"last": 331.56,
-"prev": 332.4,
-"chg": -0.25,
-"bid": null,
-"ask": null,
-"vol": 59873.0,
-"ts": "2026-12-28T16:00:03.829680649-05:00",
-"quote_ts": null
-},
-"XLF": {
-"last": 55.98,
-"prev": 56.1,
-"chg": -0.21,
-"bid": null,
-"ask": null,
-"vol": 1287810.0,
-"ts": "2026-12-28T16:02:00.000434030-05:00",
-"quote_ts": null
-},
-"CORZ": {
-"last": 11.725,
-"prev": 11.51,
-"chg": 1.87,
-"bid": null,
-"ask": null,
-"vol": 498885.0,
-"ts": "2026-12-28T16:00:04.645911101-05:00",
-"quote_ts": null
-},
-"GEV": {
-"last": 816.06,
-"prev": 813.74,
-"chg": 0.29,
-"bid": null,
-"ask": null,
-"vol": 33843.0,
-"ts": "2026-12-28T16:00:02.360725171-05:00",
-"quote_ts": null
-},
-"SNDK": {
-"last": 87.9,
-"prev": 87.46,
-"chg": 0.5,
-"bid": null,
-"ask": null,
-"vol": 1716880.0,
-"ts": "2026-12-28T16:01:53.638176313-05:00",
-"quote_ts": null
-},
-"XLI": {
-"last": 169.66,
-"prev": 169.66,
-"chg": 0.0,
-"bid": null,
-"ask": null,
-"vol": 313101.0,
-"ts": "2026-12-28T16:00:04.904607879-05:00",
-"quote_ts": null
-},
-"NFLX": {
-"last": 64.59,
-"prev": 65.59,
-"chg": -1.52,
-"bid": null,
-"ask": null,
-"vol": 1287751.0,
-"ts": "2026-12-28T16:00:02.295674896-05:00",
-"quote_ts": null
-},
-"BAC": {
-"last": 47.215,
-"prev": 47.45,
-"chg": -0.5,
-"bid": null,
-"ask": null,
-"vol": 570343.0,
-"ts": "2026-12-28T16:00:02.394743335-05:00",
-"quote_ts": null
-},
-"XLRE": {
-"last": 45.18,
-"prev": 45.17,
-"chg": 0.02,
-"bid": null,
-"ask": null,
-"vol": 133803.0,
-"ts": "2026-12-28T16:00:04.406656940-05:00",
-"quote_ts": null
-},
-"SPY": {
-"last": 738.58,
-"prev": 740.23,
-"chg": -0.22,
-"bid": null,
-"ask": null,
-"vol": 531354.0,
-"ts": "2026-12-28T16:02:09.004013620-05:00",
-"quote_ts": null
-},
-"COST": {
-"last": 1053.12,
-"prev": 1051.81,
-"chg": 0.12,
-"bid": null,
-"ask": null,
-"vol": 23141.0,
-"ts": "2026-12-28T16:00:02.625681686-05:00",
-"quote_ts": null
-},
-"KLAC": {
-"last": 141.72,
-"prev": 138.6,
-"chg": 2.25,
-"bid": null,
-"ask": null,
-"vol": 210599.0,
-"ts": "2026-12-28T16:00:02.558661418-05:00",
-"quote_ts": null
-},
-"SMCI": {
-"last": 26.73,
-"prev": 27.68,
-"chg": -3.43,
-"bid": null,
-"ask": null,
-"vol": 626993.0,
-"ts": "2026-12-28T16:00:05.516658527-05:00",
-"quote_ts": null
-},
-"LRCX": {
-"last": 185.9,
-"prev": 179.05,
-"chg": 3.83,
-"bid": null,
-"ask": null,
-"vol": 408190.0,
-"ts": "2026-12-28T16:00:02.061630133-05:00",
-"quote_ts": null
-},
-"XLV": {
-"last": 181.35,
-"prev": 181.48,
-"chg": -0.07,
-"bid": null,
-"ask": null,
-"vol": 476121.0,
-"ts": "2026-12-28T16:00:02.653712387-05:00",
-"quote_ts": null
-},
-"KO": {
-"last": 94.85,
-"prev": 94.07,
-"chg": 0.83,
-"bid": null,
-"ask": null,
-"vol": 398509.0,
-"ts": "2026-12-28T16:00:04.928656777-05:00",
-"quote_ts": null
-},
-"MRK": {
-"last": 138.255,
-"prev": 138.86,
-"chg": -0.44,
-"bid": null,
-"ask": null,
-"vol": 91642.0,
-"ts": "2026-12-28T16:00:02.115780422-05:00",
-"quote_ts": null
-},
-"CVX": {
-"last": 213.21,
-"prev": 209.73,
-"chg": 1.66,
-"bid": null,
-"ask": null,
-"vol": 229587.0,
-"ts": "2026-12-28T16:00:01.289851128-05:00",
-"quote_ts": null
-},
-"GOOG": {
-"last": 285.805,
-"prev": 289.2,
-"chg": -1.17,
-"bid": null,
-"ask": null,
-"vol": 206353.0,
-"ts": "2026-12-28T16:00:03.367662532-05:00",
-"quote_ts": null
-},
-"GE": {
-"last": 359.3,
-"prev": 360.12,
-"chg": -0.23,
-"bid": null,
-"ask": null,
-"vol": 142462.0,
-"ts": "2026-12-28T16:00:04.493782749-05:00",
-"quote_ts": null
-},
-"AMZN": {
-"last": 274.005,
-"prev": 274.21,
-"chg": -0.07,
-"bid": null,
-"ask": null,
-"vol": 464963.0,
-"ts": "2026-12-28T16:00:01.106632213-05:00",
-"quote_ts": null
-},
-"WMT": {
-"last": 124.33,
-"prev": 124.71,
-"chg": -0.3,
-"bid": null,
-"ask": null,
-"vol": 314331.0,
-"ts": "2026-12-28T16:00:01.559673092-05:00",
-"quote_ts": null
-},
-"RTX": {
-"last": 210.21,
-"prev": 211.38,
-"chg": -0.55,
-"bid": null,
-"ask": null,
-"vol": 95616.0,
-"ts": "2026-12-28T16:00:02.866939579-05:00",
-"quote_ts": null
-},
-"MU": {
-"last": 745.45,
-"prev": 760.19,
-"chg": -1.94,
-"bid": null,
-"ask": null,
-"vol": 349300.0,
-"ts": "2026-12-28T16:00:02.843541178-05:00",
-"quote_ts": null
-},
-"TXN": {
-"last": 295.27,
-"prev": 293.69,
-"chg": 0.54,
-"bid": null,
-"ask": null,
-"vol": 76174.0,
-"ts": "2026-12-28T16:00:02.704626207-05:00",
-"quote_ts": null
-},
-"ORCL": {
-"last": 117.69,
-"prev": 120.04,
-"chg": -1.96,
-"bid": null,
-"ask": null,
-"vol": 397243.0,
-"ts": "2026-12-28T16:00:03.153771287-05:00",
-"quote_ts": null
-},
-"VRT": {
-"last": 187.545,
-"prev": 185.55,
-"chg": 1.08,
-"bid": null,
-"ask": null,
-"vol": 91065.0,
-"ts": "2026-12-28T16:00:03.999647251-05:00",
-"quote_ts": null
-},
 "ANET": {
 "last": 234.69,
 "prev": 234.54,
 "chg": 0.06,
 "bid": null,
 "ask": null,
-"vol": 291979.0,
-"ts": "2026-12-28T16:00:03.142724868-05:00",
+"vol": 5476968,
+"ts": "2026-12-28T21:00:00+00:00",
 "quote_ts": null
 },
-"JNJ": {
-"last": 259.15,
-"prev": 257.76,
-"chg": 0.54,
+"LRCX": {
+"last": 185.93,
+"prev": 179.05,
+"chg": 3.84,
 "bid": null,
 "ask": null,
-"vol": 103557.0,
-"ts": "2026-12-28T16:00:05.264712815-05:00",
-"quote_ts": null
-},
-"PANW": {
-"last": 500.08,
-"prev": 500.95,
-"chg": -0.17,
-"bid": null,
-"ask": null,
-"vol": 77688.0,
-"ts": "2026-12-28T16:00:02.000679006-05:00",
-"quote_ts": null
-},
-"JPM": {
-"last": 311.435,
-"prev": 311.5,
-"chg": -0.02,
-"bid": null,
-"ask": null,
-"vol": 59233.0,
-"ts": "2026-12-28T16:00:03.418701746-05:00",
-"quote_ts": null
-},
-"LIN": {
-"last": 510.37,
-"prev": 508.25,
-"chg": 0.42,
-"bid": null,
-"ask": null,
-"vol": 26129.0,
-"ts": "2026-12-28T16:00:02.346694220-05:00",
-"quote_ts": null
-},
-"V": {
-"last": 446.9,
-"prev": 447.41,
-"chg": -0.11,
-"bid": null,
-"ask": null,
-"vol": 134021.0,
-"ts": "2026-12-28T16:00:03.164620451-05:00",
+"vol": 9453278,
+"ts": "2026-12-28T21:00:00+00:00",
 "quote_ts": null
 },
 "PM": {
@@ -729,78 +29,778 @@
 "chg": 0.72,
 "bid": null,
 "ask": null,
-"vol": 123390.0,
-"ts": "2026-12-28T16:00:04.118861261-05:00",
+"vol": 2453609,
+"ts": "2026-12-28T21:00:00+00:00",
 "quote_ts": null
 },
-"XLC": {
-"last": 116.97,
-"prev": 118.03,
-"chg": -0.9,
+"CORZ": {
+"last": 11.72,
+"prev": 11.51,
+"chg": 1.82,
 "bid": null,
 "ask": null,
-"vol": 255670.0,
-"ts": "2026-12-28T16:00:03.514662810-05:00",
-"quote_ts": null
-},
-"XLU": {
-"last": 43.64,
-"prev": 43.69,
-"chg": -0.11,
-"bid": null,
-"ask": null,
-"vol": 388644.0,
-"ts": "2026-12-28T16:00:03.782683281-05:00",
+"vol": 11409752,
+"ts": "2026-12-28T21:00:00+00:00",
 "quote_ts": null
 },
 "MA": {
-"last": 681.84,
+"last": 682.01,
 "prev": 685.49,
-"chg": -0.53,
+"chg": -0.51,
 "bid": null,
 "ask": null,
-"vol": 38463.0,
-"ts": "2026-12-28T16:00:03.863670692-05:00",
+"vol": 1398841,
+"ts": "2026-12-28T21:00:00+00:00",
 "quote_ts": null
 },
-"DELL": {
-"last": 357.52,
-"prev": 369.71,
-"chg": -3.3,
+"GOOGL": {
+"last": 289.77,
+"prev": 290.16,
+"chg": -0.13,
 "bid": null,
 "ask": null,
-"vol": 73379.0,
-"ts": "2026-12-28T16:00:02.215835142-05:00",
+"vol": 0.0,
+"ts": "2026-12-29T08:31:48.580889850-05:00",
+"quote_ts": null
+},
+"IREN": {
+"last": 14.095,
+"prev": 13.97,
+"chg": 0.89,
+"bid": null,
+"ask": null,
+"vol": 7705.0,
+"ts": "2026-12-29T08:34:55.662357567-05:00",
+"quote_ts": null
+},
+"VIXY": {
+"last": 16.9,
+"prev": 17.51,
+"chg": -3.48,
+"bid": null,
+"ask": null,
+"vol": 1907060,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"MU": {
+"last": 744.38,
+"prev": 746.26,
+"chg": -0.25,
+"bid": null,
+"ask": null,
+"vol": 0.0,
+"ts": "2026-12-29T08:06:48.802573075-05:00",
+"quote_ts": null
+},
+"GE": {
+"last": 359.23,
+"prev": 359.64945120934107,
+"chg": -0.12,
+"bid": null,
+"ask": null,
+"vol": 2960573,
+"ts": "2026-12-28T21:00:00+00:00",
 "quote_ts": null
 },
 "XLE": {
-"last": 62.315,
+"last": 62.3,
 "prev": 62.08,
-"chg": 0.38,
+"chg": 0.35,
 "bid": null,
 "ask": null,
-"vol": 1253566.0,
-"ts": "2026-12-28T16:00:04.978705293-05:00",
+"vol": 17373384,
+"ts": "2026-12-28T21:00:00+00:00",
 "quote_ts": null
 },
-"NVDA": {
-"last": 141.77,
-"prev": 141.83,
-"chg": -0.04,
+"SPCX": {
+"last": 154.47,
+"prev": 155.15,
+"chg": -0.44,
 "bid": null,
 "ask": null,
-"vol": 3019119.0,
-"ts": "2026-12-28T16:00:36.791300102-05:00",
+"vol": 62781316,
+"ts": "2026-12-28T21:00:00+00:00",
 "quote_ts": null
 },
-"WFC": {
-"last": 79.615,
-"prev": 79.84,
+"XOM": {
+"last": 161.4,
+"prev": 160.16,
+"chg": 0.77,
+"bid": null,
+"ask": null,
+"vol": 10279264,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"OKLO": {
+"last": 20.44,
+"prev": 20.72,
+"chg": -1.35,
+"bid": null,
+"ask": null,
+"vol": 8240287,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"SMCI": {
+"last": 26.73,
+"prev": 27.68,
+"chg": -3.43,
+"bid": null,
+"ask": null,
+"vol": 19482710,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"RTX": {
+"last": 210.25,
+"prev": 211.38,
+"chg": -0.53,
+"bid": null,
+"ask": null,
+"vol": 2579192,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"META": {
+"last": 729.11,
+"prev": 736.89,
+"chg": -1.06,
+"bid": null,
+"ask": null,
+"vol": 8711005,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"TLT": {
+"last": 79.385,
+"prev": 79.67,
+"chg": -0.36,
+"bid": null,
+"ask": null,
+"vol": 6452.0,
+"ts": "2026-12-29T08:35:08.200495792-05:00",
+"quote_ts": null
+},
+"XLF": {
+"last": 55.98,
+"prev": 56.1,
+"chg": -0.21,
+"bid": null,
+"ask": null,
+"vol": 18051770,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"INTC": {
+"last": 58.44,
+"prev": 57.07,
+"chg": 2.4,
+"bid": null,
+"ask": null,
+"vol": 70844314,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"PLTR": {
+"last": 206.82,
+"prev": 208.16,
+"chg": -0.64,
+"bid": null,
+"ask": null,
+"vol": 13040229,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"XLK": {
+"last": 167.34,
+"prev": 167.56,
+"chg": -0.13,
+"bid": null,
+"ask": null,
+"vol": 6135523,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"HD": {
+"last": 331.55,
+"prev": 332.4,
+"chg": -0.26,
+"bid": null,
+"ask": null,
+"vol": 2131909,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"KLAC": {
+"last": 141.76,
+"prev": 138.6,
+"chg": 2.28,
+"bid": null,
+"ask": null,
+"vol": 6248306,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"XLY": {
+"last": 118.51,
+"prev": 119.01,
+"chg": -0.42,
+"bid": null,
+"ask": null,
+"vol": 4474980,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"TSM": {
+"last": 347.17,
+"prev": 348.03,
+"chg": -0.25,
+"bid": null,
+"ask": null,
+"vol": 0.0,
+"ts": "2026-12-29T08:33:24.665697945-05:00",
+"quote_ts": null
+},
+"GLD": {
+"last": 329.02,
+"prev": 332.44,
+"chg": -1.03,
+"bid": null,
+"ask": null,
+"vol": 5883990,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"XLI": {
+"last": 169.505,
+"prev": 169.66,
+"chg": -0.09,
+"bid": null,
+"ask": null,
+"vol": 0.0,
+"ts": "2026-12-29T08:17:47.582597998-05:00",
+"quote_ts": null
+},
+"VRT": {
+"last": 187.58,
+"prev": 185.55,
+"chg": 1.09,
+"bid": null,
+"ask": null,
+"vol": 2678276,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"MSFT": {
+"last": 463.73,
+"prev": 466.63,
+"chg": -0.62,
+"bid": null,
+"ask": null,
+"vol": 11063930,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"XLC": {
+"last": 117.0,
+"prev": 118.03,
+"chg": -0.87,
+"bid": null,
+"ask": null,
+"vol": 4679166,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"WMT": {
+"last": 124.33,
+"prev": 124.71,
+"chg": -0.3,
+"bid": null,
+"ask": null,
+"vol": 18398977,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"BAC": {
+"last": 47.23,
+"prev": 47.45,
+"chg": -0.46,
+"bid": null,
+"ask": null,
+"vol": 17951510,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"SNDK": {
+"last": 86.55,
+"prev": 87.7,
+"chg": -1.31,
+"bid": null,
+"ask": null,
+"vol": 214.0,
+"ts": "2026-12-29T08:31:29.403936157-05:00",
+"quote_ts": null
+},
+"UUP": {
+"last": 29.81,
+"prev": 29.78,
+"chg": 0.1,
+"bid": null,
+"ask": null,
+"vol": 0.0,
+"ts": "2026-12-29T08:32:07.900755029-05:00",
+"quote_ts": null
+},
+"MRK": {
+"last": 138.22,
+"prev": 138.86,
+"chg": -0.46,
+"bid": null,
+"ask": null,
+"vol": 5242475,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"AVGO": {
+"last": 404.12,
+"prev": 398.38,
+"chg": 1.44,
+"bid": null,
+"ask": null,
+"vol": 15930578,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"SPY": {
+"last": 738.58,
+"prev": 740.23,
+"chg": -0.22,
+"bid": null,
+"ask": null,
+"vol": 38207522,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"APLD": {
+"last": 11.91,
+"prev": 11.76,
+"chg": 1.28,
+"bid": null,
+"ask": null,
+"vol": 20090890,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"AMZN": {
+"last": 273.28,
+"prev": 274.04,
 "chg": -0.28,
 "bid": null,
 "ask": null,
-"vol": 616955.0,
-"ts": "2026-12-28T16:00:05.627646148-05:00",
+"vol": 0.0,
+"ts": "2026-12-29T08:03:41.574816471-05:00",
+"quote_ts": null
+},
+"XLV": {
+"last": 181.35,
+"prev": 181.48,
+"chg": -0.07,
+"bid": null,
+"ask": null,
+"vol": 5054885,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"JPM": {
+"last": 311.42,
+"prev": 311.5,
+"chg": -0.03,
+"bid": null,
+"ask": null,
+"vol": 4118158,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"CSCO": {
+"last": 132.2,
+"prev": 133.23,
+"chg": -0.77,
+"bid": null,
+"ask": null,
+"vol": 24666569,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"IWM": {
+"last": 267.21,
+"prev": 268.07,
+"chg": -0.32,
+"bid": null,
+"ask": null,
+"vol": 12850754,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"CRWV": {
+"last": 57.79,
+"prev": 57.05,
+"chg": 1.3,
+"bid": null,
+"ask": null,
+"vol": 33637819,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"AXP": {
+"last": 306.86,
+"prev": 306.66,
+"chg": 0.07,
+"bid": null,
+"ask": null,
+"vol": 2095546,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"AAPL": {
+"last": 343.76,
+"prev": 345.67,
+"chg": -0.55,
+"bid": null,
+"ask": null,
+"vol": 22997829,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"UNH": {
+"last": 355.21,
+"prev": 350.35,
+"chg": 1.39,
+"bid": null,
+"ask": null,
+"vol": 3933632,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"ABBV": {
+"last": 293.21,
+"prev": 292.62,
+"chg": 0.2,
+"bid": null,
+"ask": null,
+"vol": 3512601,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"V": {
+"last": 447.08,
+"prev": 447.41,
+"chg": -0.07,
+"bid": null,
+"ask": null,
+"vol": 3213130,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"KO": {
+"last": 94.795,
+"prev": 94.86,
+"chg": -0.07,
+"bid": null,
+"ask": null,
+"vol": 7.0,
+"ts": "2026-12-29T08:34:56.407828086-05:00",
+"quote_ts": null
+},
+"XLU": {
+"last": 43.63,
+"prev": 43.69,
+"chg": -0.14,
+"bid": null,
+"ask": null,
+"vol": 9145814,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"TSLA": {
+"last": 385.83,
+"prev": 393.52,
+"chg": -1.95,
+"bid": null,
+"ask": null,
+"vol": 21964734,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"QQQ": {
+"last": 677.47,
+"prev": 678.67,
+"chg": -0.18,
+"bid": null,
+"ask": null,
+"vol": 895.0,
+"ts": "2026-12-29T08:35:13.745769140-05:00",
+"quote_ts": null
+},
+"HYG": {
+"last": 76.29,
+"prev": 76.37,
+"chg": -0.1,
+"bid": null,
+"ask": null,
+"vol": 14347349,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"CVX": {
+"last": 213.21,
+"prev": 209.73,
+"chg": 1.66,
+"bid": null,
+"ask": null,
+"vol": 6167784,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"JNJ": {
+"last": 258.63,
+"prev": 259.13,
+"chg": -0.19,
+"bid": null,
+"ask": null,
+"vol": 0.0,
+"ts": "2026-12-29T08:33:44.094438330-05:00",
+"quote_ts": null
+},
+"XLP": {
+"last": 89.29,
+"prev": 89.01,
+"chg": 0.31,
+"bid": null,
+"ask": null,
+"vol": 8354356,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"COST": {
+"last": 1053.08,
+"prev": 1051.81,
+"chg": 0.12,
+"bid": null,
+"ask": null,
+"vol": 1186438,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"AMD": {
+"last": 484.13,
+"prev": 481.1,
+"chg": 0.63,
+"bid": null,
+"ask": null,
+"vol": 14794357,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"GEV": {
+"last": 816.09,
+"prev": 813.74,
+"chg": 0.29,
+"bid": null,
+"ask": null,
+"vol": 1451297,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"NBIS": {
+"last": 93.86,
+"prev": 95.17,
+"chg": -1.38,
+"bid": null,
+"ask": null,
+"vol": 12674543,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"PG": {
+"last": 175.35,
+"prev": 176.49,
+"chg": -0.65,
+"bid": null,
+"ask": null,
+"vol": 6012772,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"CAT": {
+"last": 586.31,
+"prev": 588.78,
+"chg": -0.42,
+"bid": null,
+"ask": null,
+"vol": 1974605,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"AMAT": {
+"last": 303.99,
+"prev": 297.52,
+"chg": 2.17,
+"bid": null,
+"ask": null,
+"vol": 6253568,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"GS": {
+"last": 817.37,
+"prev": 819.19,
+"chg": -0.22,
+"bid": null,
+"ask": null,
+"vol": 976384,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"NFLX": {
+"last": 64.6,
+"prev": 65.59,
+"chg": -1.51,
+"bid": null,
+"ask": null,
+"vol": 26725797,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"ORCL": {
+"last": 117.71,
+"prev": 120.04,
+"chg": -1.94,
+"bid": null,
+"ask": null,
+"vol": 15627430,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"LIN": {
+"last": 510.27,
+"prev": 508.25,
+"chg": 0.4,
+"bid": null,
+"ask": null,
+"vol": 852787,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"GOOG": {
+"last": 285.76,
+"prev": 289.2,
+"chg": -1.19,
+"bid": null,
+"ask": null,
+"vol": 13595948,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"LLY": {
+"last": 1346.24,
+"prev": 1349.81,
+"chg": -0.26,
+"bid": null,
+"ask": null,
+"vol": 1386972,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"XLRE": {
+"last": 45.18,
+"prev": 45.17,
+"chg": 0.02,
+"bid": null,
+"ask": null,
+"vol": 3869189,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"DELL": {
+"last": 357.63,
+"prev": 369.71,
+"chg": -3.27,
+"bid": null,
+"ask": null,
+"vol": 4315564,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"TXN": {
+"last": 295.19,
+"prev": 293.69,
+"chg": 0.51,
+"bid": null,
+"ask": null,
+"vol": 3118427,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"MS": {
+"last": 167.95,
+"prev": 168.66,
+"chg": -0.42,
+"bid": null,
+"ask": null,
+"vol": 3233654,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"NVDA": {
+"last": 142.08,
+"prev": 141.85,
+"chg": 0.16,
+"bid": null,
+"ask": null,
+"vol": 0.0,
+"ts": "2026-12-29T08:13:38.264594614-05:00",
+"quote_ts": null
+},
+"XLB": {
+"last": 49.87,
+"prev": 49.73,
+"chg": 0.28,
+"bid": null,
+"ask": null,
+"vol": 6556079,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"DIA": {
+"last": 504.08,
+"prev": 504.53,
+"chg": -0.09,
+"bid": null,
+"ask": null,
+"vol": 1702543,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"WFC": {
+"last": 79.61,
+"prev": 79.84,
+"chg": -0.29,
+"bid": null,
+"ask": null,
+"vol": 7273064,
+"ts": "2026-12-28T21:00:00+00:00",
+"quote_ts": null
+},
+"PANW": {
+"last": 505.39,
+"prev": 500.11,
+"chg": 1.06,
+"bid": null,
+"ask": null,
+"vol": 30.0,
+"ts": "2026-12-29T08:27:58.749086736-05:00",
 "quote_ts": null
 }
 }
